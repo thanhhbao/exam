@@ -1,0 +1,586 @@
+{
+  "id": "exam-sample-01",
+  "title": "Đề thi thử số 01",
+  "description": "Đề mẫu: Toán, lập trình Python, kiến thức AI và tư duy logic.",
+  "duration_minutes": 60,
+  "difficulty": "Foundation",
+  "modules": [
+    {
+      "id": "math",
+      "title": "Toán và tư duy định lượng",
+      "questions": [
+        {
+          "id": "m01",
+          "type": "multiple_choice",
+          "question": "Kết quả tích vô hướng của hai vector $[1, 2]$ và $[3, 4]$ là bao nhiêu?",
+          "options": {
+            "A": "7",
+            "B": "10",
+            "C": "11",
+            "D": "14"
+          },
+          "correct_answer": "C",
+          "explanation": "Tích vô hướng: $1 \\times 3 + 2 \\times 4 = 3 + 8 = 11$.",
+          "points": 1
+        },
+        {
+          "id": "m02",
+          "type": "multiple_choice",
+          "question": "Đạo hàm của $f(x) = x^2 + 3x$ tại $x = 2$ bằng bao nhiêu?",
+          "options": {
+            "A": "4",
+            "B": "7",
+            "C": "10",
+            "D": "12"
+          },
+          "correct_answer": "B",
+          "explanation": "$f'(x) = 2x + 3$ nên $f'(2) = 2\\cdot 2 + 3 = 7$.",
+          "points": 1
+        },
+        {
+          "id": "m03",
+          "type": "multiple_choice",
+          "question": "Một tập dữ liệu có 4 giá trị: $2, 4, 4, 6$. Phương sai tổng thể (population variance) là bao nhiêu?",
+          "options": {
+            "A": "1",
+            "B": "2",
+            "C": "4",
+            "D": "8"
+          },
+          "correct_answer": "B",
+          "explanation": "Trung bình $\\mu = 4$. Phương sai $= \\frac{(2-4)^2 + 0 + 0 + (6-4)^2}{4} = \\frac{8}{4} = 2$.",
+          "points": 1
+        },
+        {
+          "id": "m04",
+          "type": "multiple_choice",
+          "question": "Tung đồng thời hai con xúc xắc công bằng. Xác suất tổng hai mặt bằng $7$ là:",
+          "options": {
+            "A": "$\\frac{1}{12}$",
+            "B": "$\\frac{1}{6}$",
+            "C": "$\\frac{5}{36}$",
+            "D": "$\\frac{1}{4}$"
+          },
+          "correct_answer": "B",
+          "explanation": "Có 6 cặp cho tổng 7 trên tổng số 36 kết quả: $\\frac{6}{36} = \\frac{1}{6}$.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "title": "Lập trình và xử lý dữ liệu",
+      "questions": [
+        {
+          "id": "p01",
+          "type": "multiple_choice",
+          "question": "Đoạn code sau in ra gì?\n```python\nxs = [1, 2, 3]\nys = xs\nys.append(4)\nprint(len(xs))\n```",
+          "options": {
+            "A": "3",
+            "B": "4",
+            "C": "Lỗi",
+            "D": "None"
+          },
+          "correct_answer": "B",
+          "explanation": "`ys = xs` không sao chép danh sách mà chỉ tạo tham chiếu thứ hai tới cùng một object, nên `append` qua `ys` cũng làm `xs` thay đổi → độ dài là 4.",
+          "points": 1
+        },
+        {
+          "id": "p02",
+          "type": "multiple_choice",
+          "question": "Biểu thức nào trả về danh sách bình phương các số chẵn trong `range(6)`?",
+          "options": {
+            "A": "`[x*x for x in range(6) if x % 2 == 0]`",
+            "B": "`[x*x if x % 2 == 0 for x in range(6)]`",
+            "C": "`[x**2 for x % 2 == 0 in range(6)]`",
+            "D": "`{x*x for x in range(6) if x % 2 == 0}`"
+          },
+          "correct_answer": "A",
+          "explanation": "Cú pháp list comprehension có điều kiện lọc đặt ở cuối: `[expr for x in iterable if cond]`. Lựa chọn D tạo `set`, không phải `list`.",
+          "points": 1
+        },
+        {
+          "id": "p03",
+          "type": "multiple_choice",
+          "question": "Với `a = np.array([[1, 2, 3], [4, 5, 6]])`, `a.shape` trả về:",
+          "options": {
+            "A": "`(3, 2)`",
+            "B": "`(2, 3)`",
+            "C": "`(6,)`",
+            "D": "`6`"
+          },
+          "correct_answer": "B",
+          "explanation": "`a` có 2 hàng và 3 cột nên `shape` là `(2, 3)`.",
+          "points": 1
+        },
+        {
+          "id": "c01",
+          "type": "coding",
+          "title": "Chuẩn hóa chuỗi",
+          "description": "Viết hàm `normalize(s)` loại bỏ khoảng trắng ở hai đầu chuỗi và chuyển toàn bộ ký tự thành chữ in hoa.",
+          "language": "python",
+          "starter_code": "def normalize(s):\n    pass",
+          "entry_point": "normalize",
+          "examples": [
+            {
+              "input": "normalize(\"  hello AI  \")",
+              "output": "\"HELLO AI\""
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                "  hello AI  "
+              ],
+              "expected": "HELLO AI"
+            },
+            {
+              "args": [
+                "  machine learning "
+              ],
+              "expected": "MACHINE LEARNING"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": "",
+              "hidden": true
+            },
+            {
+              "args": [
+                "\tdata\n"
+              ],
+              "expected": "DATA",
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def normalize(s):\n    return s.strip().upper()",
+          "explanation": "`strip()` loại bỏ khoảng trắng (kể cả tab, xuống dòng) ở hai đầu. `upper()` chuyển chuỗi thành chữ in hoa.",
+          "points": 3
+        },
+        {
+          "id": "c02",
+          "type": "coding",
+          "title": "Đếm tần suất từ",
+          "description": "Viết hàm `word_count(text)` trả về `dict` đếm số lần xuất hiện của mỗi từ trong `text`. Các từ được tách bằng khoảng trắng và **không phân biệt hoa thường** (chuyển về chữ thường).",
+          "language": "python",
+          "starter_code": "def word_count(text):\n    # TODO\n    pass",
+          "entry_point": "word_count",
+          "examples": [
+            {
+              "input": "word_count(\"AI is fun and ai is useful\")",
+              "output": "{'ai': 2, 'is': 2, 'fun': 1, 'and': 1, 'useful': 1}"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                "AI is fun and ai is useful"
+              ],
+              "expected": {
+                "ai": 2,
+                "is": 2,
+                "fun": 1,
+                "and": 1,
+                "useful": 1
+              }
+            },
+            {
+              "args": [
+                "a b a"
+              ],
+              "expected": {
+                "a": 2,
+                "b": 1
+              }
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": {},
+              "hidden": true
+            },
+            {
+              "args": [
+                "  Hello   hello  "
+              ],
+              "expected": {
+                "hello": 2
+              },
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def word_count(text):\n    counts = {}\n    for w in text.lower().split():\n        counts[w] = counts.get(w, 0) + 1\n    return counts",
+          "explanation": "`split()` không đối số tự bỏ qua nhiều khoảng trắng liên tiếp. Dùng `dict.get(w, 0)` để cộng dồn số lần xuất hiện.",
+          "points": 3,
+          "requirements": [
+            "Chuyển toàn bộ văn bản về chữ thường trước khi đếm.",
+            "Chuỗi rỗng trả về `{}`."
+          ]
+        },
+        {
+          "id": "c03",
+          "type": "coding",
+          "title": "Trung bình trượt",
+          "description": "Viết hàm `moving_average(nums, k)` trả về danh sách trung bình cộng của mọi cửa sổ liên tiếp gồm `k` phần tử. Nếu `k` lớn hơn độ dài danh sách, trả về danh sách rỗng.",
+          "language": "python",
+          "starter_code": "def moving_average(nums, k):\n    pass",
+          "entry_point": "moving_average",
+          "examples": [
+            {
+              "input": "moving_average([1, 2, 3, 4, 5], 2)",
+              "output": "[1.5, 2.5, 3.5, 4.5]"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                2
+              ],
+              "expected": [
+                1.5,
+                2.5,
+                3.5,
+                4.5
+              ]
+            },
+            {
+              "args": [
+                [
+                  10,
+                  20,
+                  30
+                ],
+                3
+              ],
+              "expected": [
+                20.0
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                5
+              ],
+              "expected": [],
+              "hidden": true
+            },
+            {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                1
+              ],
+              "expected": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def moving_average(nums, k):\n    return [sum(nums[i:i + k]) / k for i in range(len(nums) - k + 1)]",
+          "explanation": "Duyệt mọi vị trí bắt đầu `i` hợp lệ, lấy lát cắt `nums[i:i+k]` rồi chia tổng cho `k`. Khi `k > len(nums)`, `range` rỗng nên kết quả là `[]`.",
+          "points": 3,
+          "constraints": [
+            "$1 \\le k$"
+          ]
+        },
+        {
+          "id": "c04",
+          "type": "coding",
+          "title": "Chuẩn hóa z-score (NumPy)",
+          "description": "Cho một `numpy.ndarray` 1 chiều `arr`. Viết hàm `standardize(arr)` trả về mảng đã chuẩn hóa theo công thức $z = \\frac{x - \\mu}{\\sigma}$, với $\\mu$ là trung bình và $\\sigma$ là độ lệch chuẩn tổng thể (`np.std` mặc định).",
+          "language": "python",
+          "starter_code": "import numpy as np\n\ndef standardize(arr):\n    pass",
+          "entry_point": "standardize",
+          "examples": [
+            {
+              "input": "standardize(np.array([1, 2, 3]))",
+              "output": "[-1.2247, 0.0, 1.2247]"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "expected": [
+                -1.2247448714,
+                0.0,
+                1.2247448714
+              ]
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    10,
+                    20,
+                    30,
+                    40
+                  ]
+                }
+              ],
+              "expected": [
+                -1.3416407865,
+                -0.4472135955,
+                0.4472135955,
+                1.3416407865
+              ]
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "expected": [
+                -0.7071067812,
+                -0.7071067812,
+                1.4142135624
+              ],
+              "hidden": true
+            }
+          ],
+          "reference_solution": "import numpy as np\n\ndef standardize(arr):\n    return (arr - arr.mean()) / arr.std()",
+          "explanation": "Phép trừ và chia trên `ndarray` được broadcast theo từng phần tử, không cần vòng lặp. `arr.std()` mặc định dùng ddof=0 (độ lệch chuẩn tổng thể).",
+          "points": 4,
+          "requirements": [
+            "Không dùng vòng lặp Python.",
+            "Trả về `numpy.ndarray`."
+          ]
+        },
+        {
+          "id": "c05",
+          "type": "coding",
+          "title": "Điền giá trị thiếu (Pandas)",
+          "description": "Cho `DataFrame` `df` và tên cột số `col` có thể chứa giá trị thiếu (NaN). Viết hàm `fill_missing(df, col)` trả về **danh sách** các giá trị của cột đó sau khi điền NaN bằng giá trị trung bình của cột.",
+          "language": "python",
+          "starter_code": "import pandas as pd\n\ndef fill_missing(df, col):\n    pass",
+          "entry_point": "fill_missing",
+          "examples": [
+            {
+              "input": "df = pd.DataFrame({'age': [20, None, 40]})\nfill_missing(df, 'age')",
+              "output": "[20.0, 30.0, 40.0]"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                {
+                  "$dataframe": [
+                    {
+                      "age": 20
+                    },
+                    {
+                      "age": null
+                    },
+                    {
+                      "age": 40
+                    }
+                  ]
+                },
+                "age"
+              ],
+              "expected": [
+                20,
+                30,
+                40
+              ]
+            },
+            {
+              "args": [
+                {
+                  "$dataframe": [
+                    {
+                      "x": 1,
+                      "y": 5
+                    },
+                    {
+                      "x": null,
+                      "y": 6
+                    },
+                    {
+                      "x": 3,
+                      "y": null
+                    }
+                  ]
+                },
+                "x"
+              ],
+              "expected": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "args": [
+                {
+                  "$dataframe": [
+                    {
+                      "s": 10
+                    },
+                    {
+                      "s": 20
+                    }
+                  ]
+                },
+                "s"
+              ],
+              "expected": [
+                10,
+                20
+              ],
+              "hidden": true
+            }
+          ],
+          "reference_solution": "import pandas as pd\n\ndef fill_missing(df, col):\n    return df[col].fillna(df[col].mean()).tolist()",
+          "explanation": "`Series.mean()` bỏ qua NaN khi tính trung bình, `fillna` điền giá trị đó vào các ô thiếu, `tolist()` đổi kết quả sang list.",
+          "points": 4,
+          "constraints": [
+            "Cột `col` luôn tồn tại và có ít nhất một giá trị hợp lệ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "Kiến thức AI và sản phẩm AI",
+      "questions": [
+        {
+          "id": "a01",
+          "type": "multiple_choice",
+          "question": "Overfitting xảy ra khi mô hình:",
+          "options": {
+            "A": "Có sai số cao trên cả tập train và tập test",
+            "B": "Có sai số thấp trên tập train nhưng cao trên tập test",
+            "C": "Có sai số cao trên tập train nhưng thấp trên tập test",
+            "D": "Không học được gì từ dữ liệu"
+          },
+          "correct_answer": "B",
+          "explanation": "Overfitting: mô hình ghi nhớ nhiễu của tập train nên khái quát hoá kém. Trường hợp A là underfitting.",
+          "points": 1
+        },
+        {
+          "id": "a02",
+          "type": "multiple_choice",
+          "question": "Mục đích chính của tập validation là gì?",
+          "options": {
+            "A": "Huấn luyện trọng số mô hình",
+            "B": "Chọn hyperparameter và theo dõi overfitting",
+            "C": "Báo cáo kết quả cuối cùng",
+            "D": "Tăng kích thước tập train"
+          },
+          "correct_answer": "B",
+          "explanation": "Tập validation dùng để tinh chỉnh hyperparameter và early stopping. Kết quả cuối cùng nên báo cáo trên tập test chưa từng được dùng để chọn mô hình.",
+          "points": 1
+        },
+        {
+          "id": "a03",
+          "type": "multiple_choice",
+          "question": "Trong bài toán phát hiện bệnh hiếm (1% dương tính), một mô hình luôn dự đoán \"âm tính\" đạt accuracy 99%. Chỉ số nào phù hợp hơn để đánh giá?",
+          "options": {
+            "A": "Accuracy",
+            "B": "Recall (độ nhạy) và Precision",
+            "C": "Số lượng tham số",
+            "D": "Thời gian huấn luyện"
+          },
+          "correct_answer": "B",
+          "explanation": "Với dữ liệu mất cân bằng, accuracy gây hiểu nhầm. Recall cho biết mô hình bắt được bao nhiêu ca dương tính thật; Precision cho biết dự đoán dương tính đáng tin đến đâu.",
+          "points": 1
+        },
+        {
+          "id": "a04",
+          "type": "multiple_choice",
+          "question": "Một chatbot AI hỗ trợ khách hàng đôi khi trả lời sai nhưng rất tự tin (hallucination). Biện pháp sản phẩm hợp lý nhất là:",
+          "options": {
+            "A": "Ẩn mọi thông báo lỗi",
+            "B": "Dựa vào nguồn tri thức đáng tin (RAG), hiển thị trích dẫn và có đường chuyển cho nhân viên",
+            "C": "Tăng temperature để câu trả lời sáng tạo hơn",
+            "D": "Bỏ qua phản hồi của người dùng"
+          },
+          "correct_answer": "B",
+          "explanation": "Grounding câu trả lời vào tài liệu xác thực kèm trích dẫn, cộng với human fallback, giúp giảm rủi ro hallucination và giữ niềm tin của người dùng.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "title": "Logic, đạo đức và hành vi",
+      "questions": [
+        {
+          "id": "l01",
+          "type": "multiple_choice",
+          "question": "Tất cả A là B. Một số B là C. Kết luận nào chắc chắn đúng?",
+          "options": {
+            "A": "Tất cả A là C",
+            "B": "Một số A là C",
+            "C": "Không kết luận nào ở trên chắc chắn đúng",
+            "D": "Không A nào là C"
+          },
+          "correct_answer": "C",
+          "explanation": "Phần giao giữa B và C có thể không chứa phần tử nào của A, nên không thể chắc chắn A và C giao nhau.",
+          "points": 1
+        },
+        {
+          "id": "l02",
+          "type": "multiple_choice",
+          "question": "Dãy số: 2, 6, 12, 20, 30, ... Số tiếp theo là:",
+          "options": {
+            "A": "38",
+            "B": "40",
+            "C": "42",
+            "D": "44"
+          },
+          "correct_answer": "C",
+          "explanation": "Các số có dạng $n(n+1)$: $1\\cdot2, 2\\cdot3, 3\\cdot4, 4\\cdot5, 5\\cdot6$. Số tiếp theo là $6\\cdot7 = 42$.",
+          "points": 1
+        },
+        {
+          "id": "l03",
+          "type": "multiple_choice",
+          "question": "Bạn phát hiện mô hình AI của nhóm có kết quả tốt hơn hẳn chỉ vì dữ liệu test vô tình bị lẫn vào tập train (data leakage). Bạn nên làm gì?",
+          "options": {
+            "A": "Giữ nguyên kết quả để báo cáo đẹp",
+            "B": "Báo cho nhóm, loại bỏ leakage và đánh giá lại",
+            "C": "Chỉ báo lại cho quản lý sau khi dự án kết thúc",
+            "D": "Xoá log để không ai biết"
+          },
+          "correct_answer": "B",
+          "explanation": "Trung thực về lỗi đánh giá là nền tảng của đạo đức nghề nghiệp trong AI. Kết quả bị leakage không phản ánh hiệu năng thật.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

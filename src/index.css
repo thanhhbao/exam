@@ -1,0 +1,50 @@
+@import 'katex/dist/katex.min.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98.5%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 4% 42%;
+    --border: 240 6% 89%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 243 100% 97%;
+    --success: 142 71% 35%;
+    --success-soft: 142 70% 94%;
+    --danger: 0 72% 51%;
+    --danger-soft: 0 86% 96%;
+    --warn: 38 92% 50%;
+    --warn-soft: 48 100% 94%;
+  }
+  .dark {
+    --background: 240 8% 7%;
+    --foreground: 240 6% 94%;
+    --card: 240 7% 10%;
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 62%;
+    --border: 240 6% 20%;
+    --primary: 239 84% 70%;
+    --primary-foreground: 240 10% 8%;
+    --primary-soft: 243 40% 17%;
+    --success: 142 60% 50%;
+    --success-soft: 142 40% 13%;
+    --danger: 0 84% 65%;
+    --danger-soft: 0 45% 15%;
+    --warn: 43 96% 56%;
+    --warn-soft: 40 60% 14%;
+  }
+  * { @apply border-border; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: 'cv11', 'ss01'; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed; }
+  ::selection { background: hsl(var(--primary) / 0.25); }
+}
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.scroll-thin { scrollbar-width: thin; }

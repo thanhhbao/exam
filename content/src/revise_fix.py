@@ -1,0 +1,67 @@
+"""Length-balance fixes: shorten the correct option and/or lengthen distractors (meaning unchanged)."""
+FIX = {
+ 'e1-m1-05': ("Scalar là một số; Vector là một dãy nhiều số có thứ tự", None),
+ 'e1-m1-08': ("Mức độ các giá trị phân tán quanh giá trị trung bình", None),
+ 'e1-m3-04': ("Mô hình ngôn ngữ cỡ lớn, huấn luyện trên lượng văn bản rất lớn", None),
+ 'e1-m3-17': ("Fine-tuning cập nhật trọng số bằng dữ liệu riêng; Prompt Engineering chỉ đổi cách viết yêu cầu", None),
+ 'e1-m3-07': ("Tạo tính phi tuyến để mạng học được quan hệ phức tạp", ["Đo sai lệch giữa dự đoán của mạng và nhãn thật của mẫu", "Cập nhật trọng số của mô hình sau mỗi lần huấn luyện", "Tính Gradient của hàm mất mát theo từng weight của mạng"]),
+ 'e1-m3-18': ("Nhánh của AI giúp máy tự học quy luật từ dữ liệu", None),
+ 'e1-m3-21': ("Hàm đo sai lệch giữa dự đoán và nhãn thật, cần làm nhỏ khi huấn luyện", ["Hàm biến đổi đầu ra của neuron để tạo tính phi tuyến cho mạng neuron", "Hàm quyết định độ lớn của mỗi bước cập nhật weight trong Gradient Descent", "Chỉ số báo cáo tỉ lệ dự đoán đúng của mô hình trên tập kiểm tra cuối cùng"]),
+ 'e1-m3-43': ("Khi quyết định ảnh hưởng lớn tới quyền lợi hoặc an toàn người dùng", ["Chỉ khi mô hình đạt Accuracy dưới 50% trên tập huấn luyện của dự án", "Chỉ khi chính người dùng yêu cầu xem thông tin chi tiết về mô hình", "Không cần nữa khi mô hình đã đạt Accuracy cao trên tập kiểm tra"]),
+ 'e1-m3-12': ("Bảng đếm dự đoán đúng và sai của từng lớp (TP, TN, FP, FN)", None),
+ 'e1-m3-29': ("Mô hình quá khớp dữ liệu huấn luyện nên kém trên dữ liệu mới", None),
+ 'e1-m3-41': ("Mạng neuron có Hidden State qua các bước, hợp với dữ liệu tuần tự", None),
+ 'e1-m3-36': ("Một loại RNN có các cổng giúp ghi nhớ thông tin trong chuỗi dài", None),
+ 'e1-m4-10': ("Mô hình cho kết quả thiên lệch có hệ thống với một nhóm người, thường do dữ liệu", ["Lỗi ngẫu nhiên khiến mô hình dự đoán sai ở một vài mẫu riêng lẻ do nhiễu dữ liệu", "Tham số bias trong mỗi neuron, giúp dịch chuyển đầu ra của neuron đó", "Tình trạng mô hình quá khớp dữ liệu huấn luyện nên kém trên dữ liệu mới"]),
+ 'e2-m3-02': ("Lĩnh vực rộng gồm các kỹ thuật giúp máy làm việc cần trí thông minh con người", ["Nhánh chỉ gồm các mạng neuron nhiều lớp tự học từ dữ liệu ảnh và văn bản", "Một thuật toán duy nhất dùng để dự đoán giá trị liên tục từ dữ liệu có nhãn", "Kỹ thuật chỉ dùng để sinh ra văn bản và hình ảnh mới từ mô tả của người dùng"]),
+ 'e2-m3-04': ("Training: mô hình học từ dữ liệu; Inference: dùng mô hình đã học để dự đoán dữ liệu mới", None),
+ 'e2-m3-27': ("Mạng chỉ có một neuron: tổng có trọng số cộng bias rồi qua hàm kích hoạt", ["Mạng gồm nhiều Hidden Layer nối đầy đủ với nhau để học quan hệ phức tạp", "Mạng gồm Encoder và Decoder dùng để tái tạo lại dữ liệu đầu vào ban đầu", "Mạng dùng Kernel trượt trên ảnh để trích xuất đặc trưng cục bộ"]),
+ 'e2-m3-20': ("Thuật toán cập nhật tham số theo hướng ngược Gradient để giảm Loss", None),
+ 'e2-m3-21': ("Hệ số quyết định độ lớn mỗi bước cập nhật weight", ["Số lần mô hình duyệt qua toàn bộ tập huấn luyện trong một lần huấn luyện", "Số mẫu được dùng cho mỗi lần cập nhật weight của mô hình", "Tỉ lệ dữ liệu được dành riêng cho tập kiểm tra của dự án"]),
+ 'e2-m3-41': ("Đánh giá cuối cùng trên dữ liệu chưa từng dùng khi huấn luyện", None),
+ 'e2-m3-13': ("Ma trận trọng số nhỏ trượt trên ảnh để trích xuất đặc trưng cục bộ", None),
+ 'e2-m3-38': ("Attention, cho phép mỗi token xem xét quan hệ với các token khác", None),
+ 'e2-m3-42': ("Encoder nén dữ liệu thành biểu diễn nhỏ, Decoder tái tạo dữ liệu từ đó", None),
+ 'e2-m3-43': ("Generator tạo dữ liệu giả; Discriminator phân biệt dữ liệu thật và giả", ["Encoder nén dữ liệu và Decoder tái tạo dữ liệu từ biểu diễn đã nén", "Mạng huấn luyện và mạng kiểm tra dùng chung một tập dữ liệu để so sánh", "Mạng Query và mạng Key dùng để tính mức độ chú ý giữa các token"]),
+ 'e2-m3-39': ("Huấn luyện ban đầu trên lượng dữ liệu rất lớn để học kiến thức tổng quát", None),
+ 'e2-m3-23': ("Gán đáp án đúng cho từng mẫu để mô hình học có giám sát", None),
+ 'e2-m4-10': ("Bảo vệ thông tin cá nhân, chỉ thu thập và dùng đúng mục đích đã thông báo", ["Mã hóa mọi dữ liệu trong hệ thống để mô hình huấn luyện và chạy nhanh hơn", "Xóa toàn bộ dữ liệu ngay sau khi huấn luyện xong mô hình để tiết kiệm bộ nhớ", "Công bố toàn bộ dữ liệu huấn luyện để mọi người cùng kiểm chứng"]),
+ 'e3-m3-01': ("Nhánh của Machine Learning dùng mạng neuron nhiều lớp tự học đặc trưng", None),
+ 'e3-m3-03': ("Nhãn hoặc giá trị thật của dữ liệu, dùng làm chuẩn huấn luyện và đánh giá", ["Giá trị dự đoán mà mô hình đưa ra cho một mẫu dữ liệu mới", "Giá trị của hyperparameter được chọn trước khi bắt đầu huấn luyện mô hình", "Tập dữ liệu dùng để kiểm tra lần cuối sau khi đã huấn luyện xong"]),
+ 'e3-m3-04': ("Parameter: giá trị mô hình tự học khi huấn luyện", None),
+ 'e3-m3-26': ("Mô hình nhạy với nhiễu, dễ Overfitting vì dựa vào quá ít láng giềng", ["Mô hình dự đoán quá mượt nên dễ Underfitting và bỏ qua chi tiết của dữ liệu", "Mô hình không thể đưa ra dự đoán vì thiếu láng giềng để so sánh", "Mô hình huấn luyện rất lâu vì phải học một lượng lớn weight"]),
+ 'e3-m3-27': ("Đơn vị nhỏ của văn bản (từ, phần từ hoặc ký tự) mà mô hình xử lý", ["Một câu hoàn chỉnh trong văn bản đầu vào được đưa cho mô hình", "Một tham số được cập nhật trong quá trình huấn luyện mô hình ngôn ngữ", "Một vector biểu diễn toàn bộ đoạn văn bản đầu vào"]),
+ 'e3-m3-07': ("Học các biểu diễn trung gian từ đầu vào để hỗ trợ dự đoán", ["Nhận dữ liệu thô từ bên ngoài rồi đưa vào bên trong mạng neuron", "Trả về kết quả dự đoán cuối cùng của toàn bộ mạng neuron", "Tính sai lệch giữa dự đoán và nhãn thật của từng mẫu"]),
+ 'e3-m3-08': ("Huấn luyện tiếp mô hình đã pretrain trên dữ liệu riêng của bài toán", None),
+ 'e3-m3-09': ("Phân loại (Classification), nơi mô hình dự đoán xác suất các lớp", ["Hồi quy dự đoán giá trị số thực liên tục như giá nhà hoặc nhiệt độ", "Gom nhóm dữ liệu khi chưa có nhãn để khám phá cấu trúc dữ liệu", "Giảm số chiều của dữ liệu đầu vào để dễ trực quan hóa"]),
+ 'e3-m3-37': ("Dùng Gradient để cập nhật weight nhằm giảm Loss", None),
+ 'e3-m3-22': ("Hạn chế Overfitting để mô hình tốt hơn trên dữ liệu mới", ["Tăng tốc độ tính toán của Forward Propagation trên mỗi mini-batch", "Làm Loss trên tập huấn luyện giảm về đúng 0 sau vài epoch", "Tự động chọn learning rate phù hợp cho từng weight của mạng"]),
+ 'e3-m3-23': ("Mô hình quá đơn giản nên kém cả trên dữ liệu huấn luyện lẫn mới", None),
+ 'e3-m3-42': ("Căn bậc hai của MSE, cùng đơn vị với giá trị dự đoán", ["Trung bình giá trị tuyệt đối của sai số dự đoán", "Tỉ lệ số dự đoán đúng trên tổng số mẫu", "Bình phương của MAE, dùng cho bài toán phân loại nhị phân"]),
+ 'e3-m3-29': ("Mô hình học từ dữ liệu nên dữ liệu sai hoặc thiên lệch làm mô hình kém", None),
+ 'e3-m4-10': ("Phát triển và dùng AI công bằng, minh bạch, an toàn, có người chịu trách nhiệm", ["Tối đa hóa Accuracy của mô hình bằng mọi cách, bất kể tác động tới người dùng", "Chỉ dùng AI cho các nhiệm vụ không liên quan đến con người", "Giao hoàn toàn quyết định cho AI để tránh sai sót của con người"]),
+ 'e4-m3-02': ("Nhóm mô hình AI tạo nội dung mới như văn bản, hình ảnh, âm thanh", ["Nhóm mô hình chỉ phân loại dữ liệu vào các nhãn đã có sẵn từ trước", "Kỹ thuật giảm số chiều của dữ liệu để dễ trực quan hóa", "Quy trình thu thập và gán nhãn dữ liệu huấn luyện"]),
+ 'e4-m3-27': ("Hàm đã học từ dữ liệu để đưa ra dự đoán từ đầu vào", ["Tập dữ liệu lớn dùng để huấn luyện và kiểm tra mô hình", "Chỉ số dùng để đánh giá chất lượng dự đoán", "Giá trị thật của dữ liệu dùng làm đáp án chuẩn"]),
+ 'e4-m3-07': ("Mô hình học quy luật từ dữ liệu, không cần viết sẵn từng quy tắc", None),
+ 'e4-m3-08': ("Dịch chuyển đầu ra neuron, giúp mô hình khớp dữ liệu linh hoạt hơn", None),
+ 'e4-m3-20': ("Phân loại nhị phân, vì đầu ra trong (0, 1) là xác suất", ["Phân loại nhiều lớp loại trừ nhau, vì tổng các đầu ra bằng 1", "Hồi quy dự đoán giá trị thực không bị giới hạn", "Giảm số chiều của dữ liệu đầu vào"]),
+ 'e4-m3-22': ("Gradient Descent cập nhật weight theo một mẫu hoặc một mini-batch nhỏ", None),
+ 'e4-m3-32': ("Thêm khoản phạt theo bình phương weight vào Loss", None),
+ 'e4-m3-43': ("Precision và Recall (trung bình điều hòa)", ["Accuracy và Specificity của mô hình trên tập kiểm tra", "MAE và MSE tính trên tập dữ liệu kiểm tra", "Training Loss và Validation Loss qua các epoch"]),
+ 'e4-m3-12': ("Chọn hyperparameter và theo dõi mô hình khi huấn luyện", ["Dạy mô hình học các weight từ dữ liệu của tập huấn luyện", "Đánh giá cuối cùng hiệu năng sau khi đã chọn xong mô hình", "Tạo thêm dữ liệu bằng cách biến đổi các mẫu có sẵn"]),
+ 'e4-m3-28': ("Thu nhỏ Feature Map, giữ lại thông tin nổi bật", ["Tăng số kênh của ảnh để học được nhiều đặc trưng hơn", "Nối các neuron thành lớp Fully Connected", "Chuẩn hóa giá trị pixel về khoảng từ 0 đến 1"]),
+ 'e4-m3-33': ("Mỗi token xem xét và kết hợp thông tin từ các token khác trong chuỗi", None),
+ 'e4-m3-42': ("Học khử dần nhiễu khỏi dữ liệu nhiễu để tạo dữ liệu mới", ["Cho hai mạng đối đầu nhau để tạo ra dữ liệu giả giống thật", "Nén dữ liệu bằng Encoder rồi tái tạo lại bằng Decoder", "Chia dữ liệu thành các cụm theo khoảng cách tới tâm cụm"]),
+ 'e4-m3-14': ("Fine-tuning chỉ huấn luyện thêm ít tham số, giữ nguyên weight gốc", ["Huấn luyện lại toàn bộ weight từ đầu bằng dữ liệu mới của bài toán", "Kỹ thuật chia văn bản thành các token trước khi đưa vào mô hình", "Kỹ thuật viết prompt để mô hình trả lời đúng định dạng yêu cầu"]),
+ 'e4-m3-37': ("Dữ liệu thực tế thay đổi so với lúc huấn luyện, làm mô hình kém đi", ["Mô hình bị mất weight sau khi lưu rồi tải lại để sử dụng", "Dữ liệu của tập kiểm tra bị lẫn vào tập huấn luyện của mô hình", "Learning rate giảm dần theo thời gian trong quá trình huấn luyện"]),
+ 'e4-m4-10': ("AI có thể tạo nội dung nghe hợp lý nhưng sai, nên cần đối chiếu nguồn", ["AI luôn đúng nên chỉ cần kiểm chứng khi nội dung quá dài hoặc phức tạp", "Vì nội dung do AI tạo ra không thể sao chép hoặc chia sẻ lại", "Vì việc kiểm chứng giúp mô hình AI chạy nhanh và ổn định hơn"]),
+}
+
+def apply_fix(NEW):
+    for n, new in NEW.items():
+        for qid, q in new.items():
+            if qid in FIX:
+                ok, bad = FIX[qid]
+                q['correct'] = ok
+                if bad:
+                    q['wrong'] = [(b, q['wrong'][i][1]) for i, b in enumerate(bad)]

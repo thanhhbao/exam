@@ -1,0 +1,1415 @@
+{
+  "id": "exam-03",
+  "title": "Đề thi thử số 03",
+  "difficulty": "Foundation",
+  "duration_minutes": 100,
+  "description": "Đề ôn thi đầu vào AI thực chiến VinUni: Toán, lập trình Python, kiến thức AI, logic và hành vi.",
+  "modules": [
+    {
+      "id": "math",
+      "title": "Toán và tư duy định lượng",
+      "questions": [
+        {
+          "id": "e3-m1-01",
+          "type": "multiple_choice",
+          "question": "Cho ma trận $A$ cỡ $3\\times 3$ và ma trận đơn vị $I$ cùng cỡ. Kết quả của phép nhân $A \\cdot I$ là gì?",
+          "options": {
+            "A": "Ma trận đơn vị $I$",
+            "B": "Ma trận chuyển vị $A^T$",
+            "C": "Chính ma trận $A$, không thay đổi",
+            "D": "Ma trận không (toàn số 0)"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Ma trận đơn vị có số 1 trên đường chéo chính và 0 ở các vị trí còn lại, nên $A\\cdot I = I\\cdot A = A$ (giống như nhân một số với 1).\n\nLưu ý: phương án A sai vì $I$ chỉ là phần tử trung hòa của phép nhân, kết quả không biến thành $I$.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-02",
+          "type": "multiple_choice",
+          "question": "Ma trận chuyển vị (Transpose) của một ma trận là gì?",
+          "options": {
+            "A": "Ma trận thu được khi đổi hàng thành cột và cột thành hàng",
+            "B": "Ma trận thu được khi cộng ma trận với chính nó",
+            "C": "Ma trận có các phần tử trên đường chéo chính bằng $1$ và các phần tử khác bằng $0$",
+            "D": "Ma trận thu được khi nhân mọi phần tử với $-1$"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Chuyển vị của ma trận $A$ kích thước $m\\times n$ là $A^\\top$ kích thước $n\\times m$, với $(A^\\top)_{ij}=A_{ji}$. Phương án thứ hai mô tả ma trận đơn vị (Identity Matrix).",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-03",
+          "type": "multiple_choice",
+          "question": "Cho vector đặc trưng $\\mathbf{v}=[2,-3,6]$. Chuẩn $L_1$ và chuẩn $L_2$ của $\\mathbf{v}$ lần lượt là bao nhiêu?",
+          "options": {
+            "A": "$\\|\\mathbf{v}\\|_1=11$ và $\\|\\mathbf{v}\\|_2=7$",
+            "B": "$\\|\\mathbf{v}\\|_1=7$ và $\\|\\mathbf{v}\\|_2=11$",
+            "C": "$\\|\\mathbf{v}\\|_1=11$ và $\\|\\mathbf{v}\\|_2=49$",
+            "D": "$\\|\\mathbf{v}\\|_1=5$ và $\\|\\mathbf{v}\\|_2=7$"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** $\\|\\mathbf{v}\\|_1=|2|+|-3|+|6|=11$. $\\|\\mathbf{v}\\|_2=\\sqrt{2^2+(-3)^2+6^2}=\\sqrt{49}=7$.\n\nLưu ý: phương án B sai vì đã đảo hai chuẩn: $L_1$ là tổng giá trị tuyệt đối, $L_2$ mới có căn bậc hai.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-04",
+          "type": "multiple_choice",
+          "question": "Tích vô hướng (Dot Product) của hai vector $[1,\\,2,\\,3]$ và $[4,\\,5,\\,6]$ bằng bao nhiêu?",
+          "options": {
+            "A": "$21$",
+            "B": "$32$",
+            "C": "$[4,\\,10,\\,18]$",
+            "D": "$15$"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Nhân từng cặp phần tử rồi cộng lại: $1\\cdot4+2\\cdot5+3\\cdot6=4+10+18=32$. Kết quả của tích vô hướng là một số, còn $[4,10,18]$ là kết quả của phép nhân từng phần tử (element-wise).",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-06",
+          "type": "multiple_choice",
+          "question": "Một ảnh da liễu màu RGB cao $64$ pixel, rộng $48$ pixel thường được lưu thành tensor có shape (cao, rộng, kênh màu) nào?",
+          "options": {
+            "A": "$(64, 48)$, ma trận bậc 2",
+            "B": "$(64, 48, 3)$, tensor bậc 3",
+            "C": "$(3, 64)$, ma trận bậc 2",
+            "D": "$(9216,)$, vector bậc 1"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Ảnh màu có ba chiều: chiều cao, chiều rộng và số kênh màu (R, G, B), nên là tensor bậc 3 với shape $(64,48,3)$ (một số thư viện đặt kênh màu lên đầu, nhưng vẫn là bậc 3).\n\nLưu ý: phương án A sai vì shape này chỉ đủ cho ảnh xám (một kênh), thiếu 3 kênh màu.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-07",
+          "type": "multiple_choice",
+          "question": "Số ngày nằm viện của $10$ bệnh nhân sau một ca phẫu thuật nhỏ: $2, 5, 3, 7, 3, 5, 3, 9, 8, 3$. Mode của dữ liệu này là bao nhiêu?",
+          "options": {
+            "A": "$5$",
+            "B": "$3$",
+            "C": "$4{,}8$",
+            "D": "$4$"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Mode là giá trị xuất hiện nhiều nhất: $3$ xuất hiện $4$ lần. Sắp xếp: $2,3,3,3,3,5,5,7,8,9$ nên Median $=(3+5)/2=4$; Mean $=48/10=4{,}8$.\n\nLưu ý: phương án A sai vì $5$ xuất hiện $2$ lần, ít hơn giá trị $3$ (xuất hiện $4$ lần).",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-08",
+          "type": "multiple_choice",
+          "question": "Số yêu cầu bồi thường mỗi tháng của một công ty bảo hiểm trong $5$ tháng là $3, 5, 7, 9, 11$. Phương sai tổng thể (population variance) là bao nhiêu?",
+          "options": {
+            "A": "$10$",
+            "B": "$2{,}83$",
+            "C": "$40$",
+            "D": "$8$"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Trung bình $\\mu=(3+5+7+9+11)/5=7$. Độ lệch: $-4,-2,0,2,4$ nên tổng bình phương $=16+4+0+4+16=40$. Phương sai tổng thể $\\sigma^2=40/5=8$.\n\nLưu ý: phương án A sai vì $10$ là phương sai mẫu (chia cho $n-1=4$); đề hỏi phương sai tổng thể (chia cho $n=5$).",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-09",
+          "type": "multiple_choice",
+          "question": "Một bệnh viện thử nghiệm xét nghiệm trên $200$ người. Trong nhóm có bệnh: $45$ người dương tính, $5$ người âm tính. Trong nhóm không bệnh: $30$ người dương tính, $120$ người âm tính. Chọn ngẫu nhiên một người có kết quả dương tính, xác suất người đó thật sự có bệnh là bao nhiêu?",
+          "options": {
+            "A": "$0{,}60$",
+            "B": "$0{,}225$",
+            "C": "$0{,}90$",
+            "D": "$0{,}25$"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Có $45+30=75$ người dương tính, trong đó $45$ người có bệnh. $P(\\text{bệnh}\\mid\\text{dương tính})=\\dfrac{45}{75}=0{,}60$.\n\nLưu ý: phương án B sai vì $0{,}225=45/200$ là xác suất đồng thời (có bệnh và dương tính), chưa giới hạn vào nhóm dương tính.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-10",
+          "type": "multiple_choice",
+          "question": "Một hệ thống phát hiện gian lận thẻ: $2\\%$ giao dịch là gian lận. Hệ thống cảnh báo đúng $90\\%$ giao dịch gian lận, nhưng cũng cảnh báo nhầm $5\\%$ giao dịch hợp lệ. Khi một giao dịch bị cảnh báo, xác suất nó thật sự là gian lận xấp xỉ bao nhiêu?",
+          "options": {
+            "A": "Khoảng $90{,}0\\%$",
+            "B": "Khoảng $26{,}9\\%$",
+            "C": "Khoảng $1{,}8\\%$",
+            "D": "Khoảng $94{,}7\\%$"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Bayes: $P(G\\mid C)=\\dfrac{P(C\\mid G)P(G)}{P(C\\mid G)P(G)+P(C\\mid \\bar G)P(\\bar G)}=\\dfrac{0{,}9\\cdot0{,}02}{0{,}9\\cdot0{,}02+0{,}05\\cdot0{,}98}=\\dfrac{0{,}018}{0{,}067}\\approx0{,}269$. Gian lận hiếm nên phần lớn cảnh báo vẫn là cảnh báo nhầm.\n\nLưu ý: phương án A sai vì $90\\%$ là $P(\\text{cảnh báo}\\mid\\text{gian lận})$, ngược chiều điều kiện với đề hỏi.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-11",
+          "type": "multiple_choice",
+          "question": "Điểm tín dụng của khách hàng xấp xỉ phân phối chuẩn (Normal Distribution) với trung bình $620$ và độ lệch chuẩn $40$. Khách hàng có $700$ điểm có z-score bằng bao nhiêu?",
+          "options": {
+            "A": "$17{,}5$",
+            "B": "$80$",
+            "C": "$0{,}5$",
+            "D": "$2{,}0$"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** $z=\\dfrac{x-\\mu}{\\sigma}=\\dfrac{700-620}{40}=2$. Khách hàng cao hơn trung bình $2$ độ lệch chuẩn.\n\nLưu ý: phương án A sai vì đã chia điểm số cho độ lệch chuẩn mà quên trừ đi trung bình.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-12",
+          "type": "multiple_choice",
+          "question": "Cho hàm $f(w)=wx+b$ với $x$ và $b$ là hằng số. Đạo hàm của $f$ theo $w$ là gì?",
+          "options": {
+            "A": "$\\dfrac{\\partial f}{\\partial w}=b$",
+            "B": "$\\dfrac{\\partial f}{\\partial w}=w$",
+            "C": "$\\dfrac{\\partial f}{\\partial w}=x$",
+            "D": "$\\dfrac{\\partial f}{\\partial w}=wx$"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Coi $x$ và $b$ là hằng số: $\\dfrac{d}{dw}(wx)=x$ và $\\dfrac{d}{dw}(b)=0$, nên đạo hàm là $x$. Đây là gradient cơ bản trong hồi quy tuyến tính.\n\nLưu ý: phương án A sai vì $b$ là hằng số cộng thêm nên bị triệt tiêu khi đạo hàm theo $w$.",
+          "points": 1
+        },
+        {
+          "id": "e3-m1-14",
+          "type": "multiple_choice",
+          "question": "Một tham số có giá trị hiện tại $w=3{,}0$, gradient của loss tại điểm này là $4{,}0$ và learning rate $\\eta=0{,}1$. Sau một bước Gradient Descent, giá trị mới của $w$ là bao nhiêu?",
+          "options": {
+            "A": "$2{,}9$",
+            "B": "$3{,}4$",
+            "C": "$-1{,}0$",
+            "D": "$2{,}6$"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** $w_{\\text{mới}}=w-\\eta\\cdot\\nabla L=3{,}0-0{,}1\\cdot4{,}0=3{,}0-0{,}4=2{,}6$. Nếu $\\eta$ quá nhỏ, mỗi bước thay đổi rất ít nên huấn luyện hội tụ rất chậm.\n\nLưu ý: phương án A sai vì đã trừ trực tiếp $\\eta=0{,}1$, quên nhân với gradient.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "title": "Lập trình và xử lý dữ liệu",
+      "questions": [
+        {
+          "id": "e3-m2-01",
+          "type": "coding",
+          "title": "Làm sạch ghi chú bệnh án",
+          "description": "Viết hàm `clean_words(text)` nhận một chuỗi ghi chú và trả về **danh sách các từ** sau khi làm sạch: chuyển toàn bộ về chữ thường, thay các dấu câu `. , ! ? ; :` bằng khoảng trắng, rồi tách thành từ.",
+          "language": "python",
+          "starter_code": "def clean_words(text):\n    # Viết code của bạn ở đây\n    pass",
+          "entry_point": "clean_words",
+          "requirements": [
+            "Giữ nguyên dấu gạch nối `-` (ví dụ `x-ray`).",
+            "Chuỗi chỉ có dấu câu hoặc rỗng trả về `[]`."
+          ],
+          "constraints": [],
+          "examples": [
+            {
+              "input": "clean_words(\"Bệnh nhân SỐT cao, ho khan!\")",
+              "output": "['bệnh', 'nhân', 'sốt', 'cao', 'ho', 'khan']"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                "Bệnh nhân SỐT cao, ho khan!"
+              ],
+              "expected": [
+                "bệnh",
+                "nhân",
+                "sốt",
+                "cao",
+                "ho",
+                "khan"
+              ]
+            },
+            {
+              "args": [
+                "Fraud? No; fraud!"
+              ],
+              "expected": [
+                "fraud",
+                "no",
+                "fraud"
+              ]
+            },
+            {
+              "args": [
+                "x-ray, Chest;X-RAY"
+              ],
+              "expected": [
+                "x-ray",
+                "chest",
+                "x-ray"
+              ]
+            },
+            {
+              "args": [
+                "  Hello,World  "
+              ],
+              "expected": [
+                "hello",
+                "world"
+              ],
+              "hidden": true
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": [],
+              "hidden": true
+            },
+            {
+              "args": [
+                "...!!!"
+              ],
+              "expected": [],
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def clean_words(text):\n    text = text.lower()\n    for ch in \".,!?;:\":\n        text = text.replace(ch, \" \")\n    return text.split()",
+          "explanation": "`lower()` đưa về chữ thường; vòng lặp `replace()` biến từng dấu câu thành khoảng trắng để các từ không dính nhau (ví dụ `Hello,World`); `split()` không đối số tự bỏ qua khoảng trắng thừa và trả về `[]` với chuỗi rỗng.",
+          "points": 3
+        },
+        {
+          "id": "e3-m2-02",
+          "type": "coding",
+          "title": "Gộp thống kê giao dịch",
+          "description": "Viết hàm `merge_counts(d1, d2)` nhận hai dictionary có khóa là phương thức thanh toán và giá trị là số liệu (số lượng hoặc số tiền). Trả về dictionary **mới** gộp cả hai: khóa xuất hiện ở cả hai dictionary thì **cộng dồn** giá trị.",
+          "language": "python",
+          "starter_code": "def merge_counts(d1, d2):\n    # Viết code của bạn ở đây\n    pass",
+          "entry_point": "merge_counts",
+          "requirements": [
+            "Không làm thay đổi `d1` và `d2`.",
+            "Thứ tự khóa không quan trọng."
+          ],
+          "constraints": [],
+          "examples": [
+            {
+              "input": "merge_counts({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 4})",
+              "output": "{'a': 1, 'b': 5, 'c': 4}"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                {
+                  "a": 1,
+                  "b": 2
+                },
+                {
+                  "b": 3,
+                  "c": 4
+                }
+              ],
+              "expected": {
+                "a": 1,
+                "b": 5,
+                "c": 4
+              }
+            },
+            {
+              "args": [
+                {},
+                {
+                  "x": 2
+                }
+              ],
+              "expected": {
+                "x": 2
+              }
+            },
+            {
+              "args": [
+                {
+                  "visa": 3,
+                  "momo": 1
+                },
+                {
+                  "visa": 2,
+                  "momo": 4,
+                  "cash": 1
+                }
+              ],
+              "expected": {
+                "visa": 5,
+                "momo": 5,
+                "cash": 1
+              }
+            },
+            {
+              "args": [
+                {},
+                {}
+              ],
+              "expected": {},
+              "hidden": true
+            },
+            {
+              "args": [
+                {
+                  "a": 1
+                },
+                {}
+              ],
+              "expected": {
+                "a": 1
+              },
+              "hidden": true
+            },
+            {
+              "args": [
+                {
+                  "a": 0.5
+                },
+                {
+                  "a": 0.25
+                }
+              ],
+              "expected": {
+                "a": 0.75
+              },
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def merge_counts(d1, d2):\n    result = dict(d1)\n    for key, value in d2.items():\n        result[key] = result.get(key, 0) + value\n    return result",
+          "explanation": "Sao chép `d1` để không làm thay đổi dữ liệu gốc, sau đó duyệt `d2`. `result.get(key, 0)` trả về giá trị đang có hoặc `0` nếu khóa chưa tồn tại, rồi cộng thêm `value`.",
+          "points": 3
+        },
+        {
+          "id": "e3-m2-03",
+          "type": "coding",
+          "title": "Đếm số chẩn đoán đúng",
+          "description": "Viết hàm `count_correct(y_true, y_pred)` nhận hai danh sách cùng độ dài (nhãn thật và nhãn dự đoán) và trả về số vị trí mà dự đoán trùng với nhãn thật.",
+          "language": "python",
+          "starter_code": "def count_correct(y_true, y_pred):\n    pass",
+          "entry_point": "count_correct",
+          "requirements": [
+            "Hai danh sách luôn có cùng độ dài.",
+            "Hai danh sách rỗng trả về `0`."
+          ],
+          "constraints": [],
+          "examples": [
+            {
+              "input": "count_correct([1, 0, 1, 1], [1, 1, 1, 0])",
+              "output": "2"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "expected": 2
+            },
+            {
+              "args": [
+                [],
+                []
+              ],
+              "expected": 0
+            },
+            {
+              "args": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "expected": 2
+            },
+            {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "expected": 0
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "a",
+                  "x",
+                  "c"
+                ]
+              ],
+              "expected": 2,
+              "hidden": true
+            },
+            {
+              "args": [
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ],
+              "expected": 0,
+              "hidden": true
+            }
+          ],
+          "reference_solution": "def count_correct(y_true, y_pred):\n    count = 0\n    for t, p in zip(y_true, y_pred):\n        if t == p:\n            count += 1\n    return count",
+          "explanation": "`zip(y_true, y_pred)` ghép từng cặp (nhãn thật, nhãn dự đoán) cùng vị trí. Mỗi khi hai giá trị bằng nhau ta tăng `count`. Chia số này cho tổng số mẫu sẽ cho Accuracy.",
+          "points": 3
+        },
+        {
+          "id": "e3-m2-04",
+          "type": "coding",
+          "title": "Trung bình các giao dịch vượt hạn mức",
+          "description": "Cho `amounts` là mảng NumPy 1 chiều chứa số tiền các giao dịch và một hạn mức `limit`. Viết hàm `mean_above(amounts, limit)` trả về trung bình của các giao dịch **lớn hơn** `limit`. Nếu không có giao dịch nào vượt hạn mức thì trả về `0.0`.",
+          "language": "python",
+          "starter_code": "import numpy as np\n\ndef mean_above(amounts, limit):\n    pass",
+          "entry_point": "mean_above",
+          "requirements": [
+            "So sánh **lớn hơn** (không bao gồm bằng `limit`).",
+            "Dùng boolean mask của NumPy."
+          ],
+          "constraints": [],
+          "examples": [
+            {
+              "input": "mean_above(np.array([100, 250, 400, 50]), 200)",
+              "output": "325.0"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    100,
+                    250,
+                    400,
+                    50
+                  ]
+                },
+                200
+              ],
+              "expected": 325.0
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    10,
+                    20
+                  ]
+                },
+                100
+              ],
+              "expected": 0.0
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    5,
+                    6,
+                    7
+                  ]
+                },
+                5
+              ],
+              "expected": 6.5
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    300
+                  ]
+                },
+                100
+              ],
+              "expected": 300.0
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    -50,
+                    120,
+                    80
+                  ]
+                },
+                100
+              ],
+              "expected": 120.0,
+              "hidden": true
+            },
+            {
+              "args": [
+                {
+                  "$ndarray": [
+                    100,
+                    100
+                  ]
+                },
+                100
+              ],
+              "expected": 0.0,
+              "hidden": true
+            }
+          ],
+          "reference_solution": "import numpy as np\n\ndef mean_above(amounts, limit):\n    big = amounts[amounts > limit]\n    if big.size == 0:\n        return 0.0\n    return float(big.mean())",
+          "explanation": "`amounts > limit` tạo mặt nạ boolean; `amounts[mask]` chỉ giữ các giao dịch vượt hạn mức. Nếu mảng kết quả rỗng thì trả về `0.0`, ngược lại dùng `.mean()` để tính trung bình.",
+          "points": 3
+        },
+        {
+          "id": "e3-m2-05",
+          "type": "coding",
+          "title": "Đếm chẩn đoán sau khi loại bản ghi trùng",
+          "description": "Cho `csv_text` là chuỗi nội dung một file CSV hồ sơ bệnh nhân (có cột `diagnosis`). Viết hàm `diagnosis_counts(csv_text)`: đọc dữ liệu bằng `pd.read_csv` (dùng `io.StringIO` để đọc từ chuỗi), loại bỏ các dòng **trùng hoàn toàn ở mọi cột**, rồi trả về dictionary đếm số lần xuất hiện của mỗi giá trị trong cột `diagnosis`.",
+          "language": "python",
+          "starter_code": "import io\nimport pandas as pd\n\ndef diagnosis_counts(csv_text):\n    # Viết code của bạn ở đây\n    pass",
+          "entry_point": "diagnosis_counts",
+          "requirements": [
+            "Dòng được coi là trùng khi **tất cả** các cột giống nhau.",
+            "Thứ tự khóa trong dictionary không quan trọng."
+          ],
+          "constraints": [],
+          "examples": [
+            {
+              "input": "diagnosis_counts(\"patient_id,diagnosis\\n1,flu\\n1,flu\\n2,cold\\n3,flu\\n4,cold\\n5,cold\\n6,cold\")",
+              "output": "{'cold': 4, 'flu': 2}"
+            }
+          ],
+          "test_cases": [
+            {
+              "args": [
+                "patient_id,diagnosis\n1,flu\n1,flu\n2,cold\n3,flu\n4,cold\n5,cold\n6,cold"
+              ],
+              "expected": {
+                "cold": 4,
+                "flu": 2
+              }
+            },
+            {
+              "args": [
+                "patient_id,diagnosis\n10,asthma\n11,asthma\n10,asthma"
+              ],
+              "expected": {
+                "asthma": 2
+              }
+            },
+            {
+              "args": [
+                "id,age,diagnosis\n1,30,flu\n2,30,flu\n3,45,cold\n3,45,cold"
+              ],
+              "expected": {
+                "flu": 2,
+                "cold": 1
+              }
+            },
+            {
+              "args": [
+                "id,diagnosis\n1,flu"
+              ],
+              "expected": {
+                "flu": 1
+              },
+              "hidden": true
+            },
+            {
+              "args": [
+                "id,diagnosis\n7,flu\n7,flu\n7,flu"
+              ],
+              "expected": {
+                "flu": 1
+              },
+              "hidden": true
+            },
+            {
+              "args": [
+                "id,diagnosis\n1,flu\n2,flu\n3,flu"
+              ],
+              "expected": {
+                "flu": 3
+              },
+              "hidden": true
+            }
+          ],
+          "reference_solution": "import io\nimport pandas as pd\n\ndef diagnosis_counts(csv_text):\n    df = pd.read_csv(io.StringIO(csv_text))\n    df = df.drop_duplicates()\n    return df[\"diagnosis\"].value_counts().to_dict()",
+          "explanation": "`io.StringIO` biến chuỗi thành đối tượng giống file để `read_csv` đọc. `drop_duplicates()` mặc định xét mọi cột nên chỉ loại các dòng giống hệt nhau. `value_counts()` đếm tần suất và `to_dict()` đổi kết quả sang dictionary.",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "Kiến thức AI và sản phẩm AI",
+      "questions": [
+        {
+          "id": "e3-m3-01",
+          "type": "multiple_choice",
+          "question": "Deep Learning là gì?",
+          "options": {
+            "A": "Kỹ thuật chỉ dùng để giảm số chiều của dữ liệu",
+            "B": "Nhánh của AI chỉ dựa trên các quy tắc if-else do chuyên gia viết sẵn",
+            "C": "Thuật toán duy nhất dùng để phân cụm dữ liệu chưa có nhãn",
+            "D": "Nhánh của Machine Learning dùng mạng neuron nhiều lớp tự học đặc trưng"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Deep Learning dùng mạng neuron có nhiều Hidden Layer, mỗi lớp học các đặc trưng ở mức trừu tượng cao hơn lớp trước. Nó nằm trong Machine Learning, và Machine Learning nằm trong AI.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-02",
+          "type": "multiple_choice",
+          "question": "Một bảng hồ sơ bảo hiểm có cột 'số tiền bồi thường thực tế (triệu đồng)' được dùng làm giá trị cần dự đoán. Trong Supervised Learning, cột này là gì và bài toán thuộc loại nào?",
+          "options": {
+            "A": "Là Label dạng nhóm rời rạc, nên đây là bài toán Classification",
+            "B": "Là Label (Ground Truth) dạng số liên tục, nên đây là bài toán Regression",
+            "C": "Là Feature đầu vào, nên đây là bài toán Clustering",
+            "D": "Là Label, nhưng vì chưa có đáp án trước nên là Unsupervised Learning"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Giá trị thực tế dùng để so sánh với dự đoán gọi là Label hay Ground Truth. Khi cần dự đoán một đại lượng số liên tục thì đó là Regression; dự đoán nhóm rời rạc là Classification.\n\nLưu ý: phương án A sai vì số tiền là giá trị liên tục chứ không phải một số ít nhóm rời rạc.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-03",
+          "type": "multiple_choice",
+          "question": "Ground Truth là gì?",
+          "options": {
+            "A": "Nhãn hoặc giá trị thật của dữ liệu, dùng làm chuẩn huấn luyện và đánh giá",
+            "B": "Tập dữ liệu dùng để kiểm tra lần cuối sau khi đã huấn luyện xong",
+            "C": "Giá trị của hyperparameter được chọn trước khi bắt đầu huấn luyện mô hình",
+            "D": "Giá trị dự đoán mà mô hình đưa ra cho một mẫu dữ liệu mới"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Ground Truth là đáp án đúng, thường do con người gán hoặc đo đạc. Mô hình so sánh dự đoán với Ground Truth để tính Loss và các Metrics.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-04",
+          "type": "multiple_choice",
+          "question": "Trọng số (weight) của một mạng neuron thuộc loại đại lượng nào?",
+          "options": {
+            "A": "Label: đáp án thật của mỗi mẫu",
+            "B": "Parameter: giá trị mô hình tự học khi huấn luyện",
+            "C": "Hyperparameter: giá trị người dùng đặt trước khi huấn luyện",
+            "D": "Feature: thông tin đầu vào mô tả mỗi mẫu"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Weight và bias là Parameter, được cập nhật bằng Gradient Descent. Learning rate, batch size hay số layer là Hyperparameter vì do người xây dựng mô hình chọn.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-05",
+          "type": "multiple_choice",
+          "question": "Bộ dữ liệu xét nghiệm có $50$ đặc trưng tương quan mạnh với nhau và chưa có nhãn. PCA (Principal Component Analysis) có thể được dùng để làm gì?",
+          "options": {
+            "A": "Chọn ra $5$ cột gốc có giá trị lớn nhất rồi xóa $45$ cột còn lại khỏi dữ liệu",
+            "B": "Dự đoán nhãn bệnh bằng cách học từ các nhãn đã được gán sẵn trong dữ liệu",
+            "C": "Giảm số chiều của dữ liệu nhưng vẫn giữ lại phần lớn phương sai",
+            "D": "Tăng số chiều của dữ liệu để các nhóm dễ tách tuyến tính hơn sau khi biến đổi"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** PCA tìm các hướng (thành phần chính) có phương sai lớn nhất và chiếu dữ liệu lên một số ít hướng đó, giúp giảm chiều, giảm dư thừa do tương quan và hỗ trợ trực quan hóa.\n\nLưu ý: phương án A sai vì PCA tạo các thành phần mới là tổ hợp tuyến tính của các cột gốc, không đơn thuần là chọn cột.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-06",
+          "type": "multiple_choice",
+          "question": "Multi-layer Perceptron (MLP) gồm những loại lớp nào?",
+          "options": {
+            "A": "Chỉ gồm Input Layer và Output Layer, không có lớp trung gian",
+            "B": "Encoder, bottleneck và Decoder",
+            "C": "Input Layer, một hoặc nhiều Hidden Layer và Output Layer",
+            "D": "Convolution Layer, Pooling Layer và Flatten Layer"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** MLP là mạng Feedforward gồm Input Layer nhận dữ liệu, các Hidden Layer biến đổi dữ liệu và Output Layer đưa ra dự đoán. Các lớp thường là Fully Connected (Dense).",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-07",
+          "type": "multiple_choice",
+          "question": "Hidden Layer trong mạng neuron có vai trò gì?",
+          "options": {
+            "A": "Tính sai lệch giữa dự đoán và nhãn thật của từng mẫu",
+            "B": "Học các biểu diễn trung gian từ đầu vào để hỗ trợ dự đoán",
+            "C": "Trả về kết quả dự đoán cuối cùng của toàn bộ mạng neuron",
+            "D": "Nhận dữ liệu thô từ bên ngoài rồi đưa vào bên trong mạng neuron"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Hidden Layer nằm giữa Input và Output Layer. Mỗi Hidden Layer kết hợp đầu vào bằng weight và Activation Function để tạo ra đặc trưng mới hữu ích cho dự đoán.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-08",
+          "type": "multiple_choice",
+          "question": "Fine-tuning một mô hình đã pretrain là gì?",
+          "options": {
+            "A": "Giảm kích thước mô hình bằng cách loại bỏ bớt các layer",
+            "B": "Huấn luyện một mô hình mới hoàn toàn từ trọng số ngẫu nhiên",
+            "C": "Huấn luyện tiếp mô hình đã pretrain trên dữ liệu riêng của bài toán",
+            "D": "Viết câu lệnh khéo léo để mô hình trả lời tốt hơn mà không đổi weight"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Fine-tuning tận dụng kiến thức tổng quát đã học khi pretraining, rồi điều chỉnh weight bằng một lượng dữ liệu nhỏ hơn của bài toán riêng. Đây là một dạng Transfer Learning.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-09",
+          "type": "multiple_choice",
+          "question": "Cross-entropy Loss thường được dùng cho loại bài toán nào?",
+          "options": {
+            "A": "Hồi quy dự đoán giá trị số thực liên tục như giá nhà hoặc nhiệt độ",
+            "B": "Phân loại (Classification), nơi mô hình dự đoán xác suất các lớp",
+            "C": "Giảm số chiều của dữ liệu đầu vào để dễ trực quan hóa",
+            "D": "Gom nhóm dữ liệu khi chưa có nhãn để khám phá cấu trúc dữ liệu"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Cross-entropy đo mức chênh lệch giữa phân phối xác suất dự đoán và nhãn thật, và phạt nặng khi mô hình tự tin vào đáp án sai. Binary Cross-entropy dùng cho 2 lớp, Categorical Cross-entropy cho nhiều lớp. Bài toán Regression thường dùng MSE hoặc MAE.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-10",
+          "type": "multiple_choice",
+          "question": "Batch Normalization thường được dùng để làm gì khi huấn luyện mạng nơ-ron?",
+          "options": {
+            "A": "Chuẩn hóa đầu ra của một lớp theo mini-batch để huấn luyện ổn định hơn",
+            "B": "Tăng số lượng mẫu huấn luyện bằng cách xoay, lật hoặc cắt ảnh gốc",
+            "C": "Chia tập dữ liệu thành nhiều batch có kích thước bằng nhau trước khi huấn luyện",
+            "D": "Tắt ngẫu nhiên một phần neuron trong mỗi bước huấn luyện để tránh phụ thuộc"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Batch Normalization chuẩn hóa các giá trị trong một mini-batch về trung bình xấp xỉ $0$ và phương sai xấp xỉ $1$ (kèm tham số học được), giúp gradient ổn định và thường cho phép dùng learning rate lớn hơn.\n\nLưu ý: phương án B sai vì đó là Data Augmentation.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-11",
+          "type": "multiple_choice",
+          "question": "Một mô hình sàng lọc bệnh cho Confusion Matrix: TP $=40$, FN $=10$, FP $=30$, TN $=920$. Specificity của mô hình là bao nhiêu?",
+          "options": {
+            "A": "$96{,}00\\%$",
+            "B": "Khoảng $57{,}14\\%$",
+            "C": "$80{,}00\\%$",
+            "D": "Khoảng $96{,}84\\%$"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Specificity $=\\dfrac{TN}{TN+FP}=\\dfrac{920}{920+30}=\\dfrac{920}{950}\\approx0{,}9684$. Chỉ số này cho biết tỷ lệ người không bệnh được xác định đúng là âm tính.\n\nLưu ý: phương án A sai vì $96\\%=(40+920)/1000$ là Accuracy.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-12",
+          "type": "multiple_choice",
+          "question": "Tỷ lệ người mắc một bệnh hiếm là $1\\%$. Một mô hình sàng lọc luôn dự đoán 'khỏe mạnh' cho mọi người. Nhận định nào đúng?",
+          "options": {
+            "A": "Recall của lớp bệnh bằng $99\\%$ vì mô hình đúng với $99\\%$ số người",
+            "B": "Accuracy $99\\%$ chứng tỏ mô hình rất tốt vì chỉ sai rất ít",
+            "C": "Precision của lớp bệnh bằng $100\\%$ vì mô hình không bao giờ dự đoán nhầm người khỏe là bệnh",
+            "D": "Accuracy đạt $99\\%$ nhưng Recall của lớp bệnh bằng $0$ nên không phát hiện được ai"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Mô hình đúng với $99\\%$ người khỏe nên Accuracy $=99\\%$. Nhưng nó bỏ sót toàn bộ người bệnh nên Recall $=0/(\\text{số người bệnh})=0$. Với dữ liệu mất cân bằng cần xem Recall, Precision, F1.\n\nLưu ý: phương án A sai vì recall chỉ tính trên số người thực sự mắc bệnh, và mô hình bỏ sót tất cả.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-13",
+          "type": "multiple_choice",
+          "question": "Một ảnh X-quang đầu vào cỡ $28\\times28$ đi qua một lớp Convolution với kernel $5\\times5$, stride $=2$, padding $=1$. Feature Map đầu ra có cỡ bao nhiêu?",
+          "options": {
+            "A": "$14\\times14$",
+            "B": "$12\\times12$",
+            "C": "$13\\times13$",
+            "D": "$24\\times24$"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Cỡ đầu ra mỗi chiều: $\\left\\lfloor\\dfrac{W+2P-K}{S}\\right\\rfloor+1=\\left\\lfloor\\dfrac{28+2-5}{2}\\right\\rfloor+1=\\lfloor12{,}5\\rfloor+1=13$.\n\nLưu ý: phương án A sai vì đã làm tròn lên khi chia; công thức dùng phép làm tròn xuống (floor).",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-14",
+          "type": "multiple_choice",
+          "question": "Trong kiến trúc Transformer, vai trò chính của Encoder và Decoder là gì?",
+          "options": {
+            "A": "Hai khối này chỉ được thiết kế cho xử lý ảnh nên không áp dụng được cho văn bản",
+            "B": "Encoder biến chuỗi đầu vào thành biểu diễn ngữ cảnh; Decoder sinh chuỗi đầu ra từng bước",
+            "C": "Encoder chỉ lưu trọng số của mô hình; Decoder chỉ lưu lại dữ liệu huấn luyện đã dùng",
+            "D": "Encoder sinh chuỗi đầu ra từng token; Decoder nén toàn bộ chuỗi đầu vào thành một vector"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Encoder đọc toàn bộ chuỗi đầu vào bằng self-attention để tạo biểu diễn ngữ cảnh. Decoder sinh từng token đầu ra, dùng cross-attention để nhìn vào biểu diễn của Encoder và các token đã sinh trước đó.\n\nLưu ý: phương án A sai vì transformer ban đầu được thiết kế cho văn bản (dịch máy), sau đó mở rộng sang nhiều dạng dữ liệu.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-15",
+          "type": "multiple_choice",
+          "question": "So với Full Fine-tuning, LoRA (một kỹ thuật Parameter-Efficient Fine-tuning) khác ở điểm nào?",
+          "options": {
+            "A": "Không huấn luyện gì mà chỉ viết lại prompt để mô hình trả lời theo phong cách mong muốn",
+            "B": "Xóa bớt các lớp và neuron ít quan trọng để mô hình nhỏ hơn rồi huấn luyện lại",
+            "C": "Đóng băng trọng số gốc, chỉ huấn luyện thêm một số ít tham số bổ sung (ma trận hạng thấp)",
+            "D": "Vẫn cập nhật toàn bộ tham số của mô hình nhưng chỉ cần dùng ít dữ liệu huấn luyện hơn so với trước đây"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** LoRA đóng băng trọng số của mô hình tiền huấn luyện và thêm các ma trận hạng thấp nhỏ để học phần điều chỉnh. Nhờ ít tham số cần huấn luyện nên tiết kiệm bộ nhớ và chi phí so với Full Fine-tuning.\n\nLưu ý: phương án A sai vì đó là Prompt Engineering, không thay đổi tham số mô hình.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-16",
+          "type": "multiple_choice",
+          "question": "Một bệnh viện thuê nhiều người gán nhãn ảnh X-quang, nhưng các nhãn thường mâu thuẫn nhau. Điều này ảnh hưởng thế nào đến mô hình và nên xử lý ra sao?",
+          "options": {
+            "A": "Nên tăng learning rate để mô hình bỏ qua các nhãn sai trong quá trình học",
+            "B": "Không ảnh hưởng vì mô hình sâu có khả năng tự sửa các nhãn sai trong lúc huấn luyện",
+            "C": "Nhãn nhiễu làm mô hình học sai; cần hướng dẫn gán nhãn rõ ràng và kiểm tra chéo",
+            "D": "Chỉ làm huấn luyện chậm hơn chứ không ảnh hưởng đến độ chính xác của mô hình"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Chất lượng nhãn (Data Labeling) quyết định trần chất lượng của mô hình học có giám sát: 'garbage in, garbage out'. Hướng dẫn gán nhãn thống nhất, đo mức đồng thuận giữa người gán nhãn và rà soát nhãn khó giúp cải thiện dữ liệu.\n\nLưu ý: phương án A sai vì learning rate không giúp phân biệt nhãn đúng với nhãn sai.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-17",
+          "type": "multiple_choice",
+          "question": "Ngân hàng chưa có nhãn nào và muốn chia khách hàng thành $K=3$ nhóm theo hành vi chi tiêu bằng K-means. Thuật toán hoạt động theo nguyên lý nào?",
+          "options": {
+            "A": "Lặp lại việc gán mỗi điểm vào centroid gần nhất rồi cập nhật centroid bằng trung bình của cụm",
+            "B": "Học từ các nhãn nhóm đã gán sẵn để dự đoán nhóm của khách hàng mới theo từng bước",
+            "C": "Tự động xác định số cụm tối ưu từ dữ liệu mà không cần người dùng chọn trước giá trị $K$",
+            "D": "Xây dựng cây phân cấp bằng cách gộp dần các điểm gần nhau cho tới khi còn một cụm duy nhất"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** K-means khởi tạo $K$ centroid, gán mỗi điểm vào centroid gần nhất, rồi tính lại centroid là trung bình các điểm trong cụm; lặp lại tới khi hội tụ. Đây là thuật toán không giám sát và cần chọn $K$ trước.\n\nLưu ý: phương án B sai vì K-means là thuật toán Unsupervised Learning, không dùng nhãn trong quá trình học.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-18",
+          "type": "multiple_choice",
+          "question": "Để giảm nguy cơ neuron ReLU bị kẹt ở đầu ra $0$ khi đầu vào âm, người ta thường thay ReLU bằng Leaky ReLU. Leaky ReLU khác ReLU ở điểm nào?",
+          "options": {
+            "A": "Giới hạn đầu ra trong khoảng từ $0$ đến $1$ nên gradient luôn ổn định ở mọi đầu vào",
+            "B": "Với đầu vào âm vẫn cho đầu ra khác $0$ (một độ dốc nhỏ), nên gradient không bị triệt tiêu hoàn toàn",
+            "C": "Chuyển hàm thành tuyến tính trên toàn miền nên mạng sâu hơn vẫn học được quan hệ phi tuyến",
+            "D": "Bỏ hẳn phần đầu vào dương và chỉ giữ lại phần đầu vào âm của mỗi neuron"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Leaky ReLU$(x)=x$ nếu $x\\ge0$ và $\\alpha x$ nếu $x<0$ với $\\alpha$ nhỏ (ví dụ $0{,}01$). Gradient ở vùng âm bằng $\\alpha\\neq0$ nên neuron vẫn có thể phục hồi, giảm hiện tượng Dying ReLU.\n\nLưu ý: phương án A sai vì khoảng $(0,1)$ là của Sigmoid; Leaky ReLU không bị chặn trên.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-19",
+          "type": "multiple_choice",
+          "question": "Một neuron chấm điểm tín dụng nhận $x=(2,\\,-1,\\,3)$, weights $w=(0{,}5,\\,-1,\\,0{,}2)$, bias $b=-3$ và dùng activation ReLU. Đầu ra của neuron trong Forward Propagation là bao nhiêu?",
+          "options": {
+            "A": "$0{,}4$",
+            "B": "$2{,}6$",
+            "C": "$0$",
+            "D": "$-0{,}4$"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** $z=w\\cdot x+b=0{,}5\\cdot2+(-1)(-1)+0{,}2\\cdot3-3=2{,}6-3=-0{,}4$. Sau đó $\\text{ReLU}(-0{,}4)=\\max(0,-0{,}4)=0$.\n\nLưu ý: phương án A sai vì reLU không đổi dấu giá trị âm; nó chặn giá trị âm về $0$.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-20",
+          "type": "multiple_choice",
+          "question": "Khi huấn luyện mô hình phát hiện gian lận, nhóm dùng Adam thay vì SGD thuần (Stochastic Gradient Descent với một learning rate cố định). Điểm khác biệt chính của Adam là gì?",
+          "options": {
+            "A": "Kết hợp momentum và learning rate thích nghi riêng cho từng parameter dựa trên lịch sử gradient",
+            "B": "Tự động chọn kiến trúc mạng phù hợp nên không cần thiết kế số lớp hay số neuron",
+            "C": "Tính gradient trên toàn bộ dữ liệu ở mỗi bước nên luôn hội tụ đúng điểm cực tiểu toàn cục",
+            "D": "Không cần tính gradient mà cập nhật weights bằng các bước ngẫu nhiên có hướng dẫn"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Adam duy trì trung bình trượt của gradient (momentum) và của bình phương gradient để điều chỉnh bước cập nhật riêng cho từng parameter. SGD thuần dùng một learning rate chung cho mọi parameter.\n\nLưu ý: phương án B sai vì optimizer chỉ cập nhật parameters, không thay đổi kiến trúc mạng.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-21",
+          "type": "multiple_choice",
+          "question": "Tập huấn luyện gồm $2400$ giao dịch, batch size $=64$ (batch cuối nhỏ hơn vẫn được dùng để cập nhật). Huấn luyện $10$ epoch thì tổng số iteration (số lần cập nhật weights) là bao nhiêu?",
+          "options": {
+            "A": "$380$",
+            "B": "$375$",
+            "C": "$24000$",
+            "D": "$370$"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Một epoch duyệt hết dữ liệu: $\\lceil2400/64\\rceil=\\lceil37{,}5\\rceil=38$ iteration. Với $10$ epoch: $38\\times10=380$ iteration.\n\nLưu ý: phương án B sai vì số iteration phải là số nguyên mỗi epoch; $37{,}5$ phải làm tròn lên $38$ vì batch cuối vẫn là một lần cập nhật.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-22",
+          "type": "multiple_choice",
+          "question": "Regularization (ví dụ L1, L2, Dropout) có mục đích chính là gì?",
+          "options": {
+            "A": "Tăng tốc độ tính toán của Forward Propagation trên mỗi mini-batch",
+            "B": "Hạn chế Overfitting để mô hình tốt hơn trên dữ liệu mới",
+            "C": "Làm Loss trên tập huấn luyện giảm về đúng 0 sau vài epoch",
+            "D": "Tự động chọn learning rate phù hợp cho từng weight của mạng"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Regularization ngăn mô hình học quá khớp dữ liệu huấn luyện, ví dụ bằng cách phạt weight lớn (L1, L2) hoặc tắt ngẫu nhiên neuron khi huấn luyện (Dropout). Mô hình đơn giản hơn thường tổng quát hóa tốt hơn.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-23",
+          "type": "multiple_choice",
+          "question": "Underfitting là gì?",
+          "options": {
+            "A": "Mô hình được huấn luyện bằng quá nhiều dữ liệu",
+            "B": "Mô hình đạt Loss bằng 0 trên tập validation",
+            "C": "Mô hình rất tốt trên dữ liệu huấn luyện nhưng kém trên dữ liệu mới",
+            "D": "Mô hình quá đơn giản nên kém cả trên dữ liệu huấn luyện lẫn mới"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Underfitting xảy ra khi mô hình chưa đủ khả năng hoặc chưa học đủ nên sai số cao ở cả tập huấn luyện và tập kiểm tra. Khắc phục bằng mô hình mạnh hơn hoặc huấn luyện lâu hơn.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-24",
+          "type": "multiple_choice",
+          "question": "Attention Mechanism (cơ chế chú ý) có mục đích gì?",
+          "options": {
+            "A": "Nhớ thông tin bằng Hidden State truyền qua từng bước thời gian",
+            "B": "Giảm số chiều của dữ liệu bằng cách giữ lại các thành phần chính",
+            "C": "Chuẩn hóa đầu ra của mỗi layer theo từng mini-batch",
+            "D": "Cho mô hình tập trung vào các phần quan trọng của đầu vào"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Attention gán trọng số cao hơn cho những phần đầu vào liên quan nhất. Ví dụ khi dịch một từ, mô hình chú ý tới các từ liên quan trong câu. Transformer dựa chủ yếu trên cơ chế này.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-25",
+          "type": "multiple_choice",
+          "question": "Phòng tuân thủ của ngân hàng muốn LLM tóm tắt báo cáo giao dịch theo một mẫu cố định. Trường hợp nào nên chọn Fine-tuning thay vì chỉ Prompt Engineering?",
+          "options": {
+            "A": "Muốn mô hình trả lời được về số liệu mới nhất mỗi ngày mà không cần thay đổi nguồn dữ liệu",
+            "B": "Chỉ cần đổi giọng văn của một vài câu trả lời trong một cuộc trò chuyện duy nhất",
+            "C": "Đã thử prompt kỹ nhưng kết quả vẫn không ổn định, và có hàng nghìn ví dụ chất lượng để dạy mô hình phong cách riêng",
+            "D": "Mới thử một prompt đầu tiên, kết quả chưa hoàn hảo và chưa có dữ liệu mẫu nào"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Prompt Engineering nhanh, rẻ, không đổi tham số nên thử trước. Fine-tuning phù hợp khi prompt không đủ ổn định và có đủ dữ liệu chất lượng để dạy mô hình hành vi, định dạng hoặc phong cách riêng.\n\nLưu ý: phương án A sai vì fine-tuning không cập nhật tri thức liên tục; kiến thức mới cần được cung cấp qua ngữ cảnh hoặc dữ liệu.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-26",
+          "type": "multiple_choice",
+          "question": "Với KNN, chọn K quá nhỏ (ví dụ K = 1) thường gây ra vấn đề gì?",
+          "options": {
+            "A": "Mô hình nhạy với nhiễu, dễ Overfitting vì dựa vào quá ít láng giềng",
+            "B": "Mô hình dự đoán quá mượt nên dễ Underfitting và bỏ qua chi tiết của dữ liệu",
+            "C": "Mô hình huấn luyện rất lâu vì phải học một lượng lớn weight",
+            "D": "Mô hình không thể đưa ra dự đoán vì thiếu láng giềng để so sánh"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Với K nhỏ, một điểm nhiễu nằm gần cũng có thể quyết định nhãn dự đoán nên ranh giới quyết định lởm chởm và dễ Overfitting. Tăng K làm dự đoán ổn định hơn nhưng quá lớn lại làm mất chi tiết.\n\nLưu ý: phương án B sai vì đó là vấn đề của K quá lớn, không phải K quá nhỏ.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-27",
+          "type": "multiple_choice",
+          "question": "Trong xử lý ngôn ngữ, Token là gì?",
+          "options": {
+            "A": "Một câu hoàn chỉnh trong văn bản đầu vào được đưa cho mô hình",
+            "B": "Đơn vị nhỏ của văn bản (từ, phần từ hoặc ký tự) mà mô hình xử lý",
+            "C": "Một tham số được cập nhật trong quá trình huấn luyện mô hình ngôn ngữ",
+            "D": "Một vector biểu diễn toàn bộ đoạn văn bản đầu vào"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Văn bản được tách thành các token (Tokenization), sau đó mỗi token được chuyển thành một vector (Embedding). Context Window của LLM được tính bằng số token.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-28",
+          "type": "multiple_choice",
+          "question": "Dữ liệu thường được chia thành Training Set, Validation Set và Test Set. Mô tả nào sau đây đúng?",
+          "options": {
+            "A": "Training Set để học weight, Validation Set để chọn hyperparameter, Test Set để đánh giá cuối cùng",
+            "B": "Training Set để đánh giá cuối cùng, Validation Set để học weight, Test Set để chọn hyperparameter",
+            "C": "Cả ba tập đều dùng để cập nhật weight, chỉ khác nhau về kích thước",
+            "D": "Test Set được dùng để chọn hyperparameter, Validation Set dùng để đánh giá cuối cùng"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Mỗi tập có một vai trò riêng để đánh giá trung thực. Dùng Test Set để chọn mô hình sẽ làm kết quả cuối cùng bị lạc quan hơn thực tế.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-29",
+          "type": "multiple_choice",
+          "question": "Vì sao chất lượng dữ liệu quan trọng với một sản phẩm AI?",
+          "options": {
+            "A": "Mô hình học từ dữ liệu nên dữ liệu sai hoặc thiên lệch làm mô hình kém",
+            "B": "Số lượng dữ liệu quan trọng hơn chất lượng miễn là có nhiều mẫu",
+            "C": "Thuật toán đủ mạnh thường tự sửa được phần lớn lỗi trong dữ liệu",
+            "D": "Chất lượng dữ liệu chủ yếu ảnh hưởng tới tốc độ huấn luyện hơn độ chính xác"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Câu nói quen thuộc: \"garbage in, garbage out\". Dữ liệu thiếu, nhiễu, gán nhãn sai hoặc không đại diện sẽ làm mô hình học sai, dù thuật toán có tốt đến đâu.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-30",
+          "type": "multiple_choice",
+          "question": "Hàm Softmax ở lớp đầu ra của mạng phân loại nhiều lớp có tác dụng gì?",
+          "options": {
+            "A": "Loại bỏ các giá trị đầu ra âm bằng cách đặt chúng bằng 0",
+            "B": "Đưa mọi giá trị đầu ra về khoảng từ -1 đến 1 một cách độc lập với nhau",
+            "C": "Chuyển đầu ra thành xác suất không âm có tổng bằng 1",
+            "D": "Chọn lớp có giá trị lớn nhất, đặt bằng 1 và các lớp còn lại bằng 0"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Softmax lấy hàm mũ của từng logit rồi chia cho tổng, nên mọi đầu ra dương và có tổng bằng 1, hiểu như phân phối xác suất giữa các lớp.\n\nLưu ý: phương án A sai vì đó là hành vi của ReLU, không phải Softmax.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-31",
+          "type": "multiple_choice",
+          "question": "Tại mỗi nút, Decision Tree chọn câu hỏi để chia dữ liệu nhằm mục đích gì?",
+          "options": {
+            "A": "Làm cho hai nhánh có số mẫu bằng nhau",
+            "B": "Làm cho khoảng cách giữa các điểm trong cùng nhánh lớn nhất",
+            "C": "Làm cho các nhóm mẫu sau khi chia thuần nhất hơn về nhãn",
+            "D": "Giảm số feature bằng cách gộp các feature lại với nhau"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Decision Tree thử các feature và ngưỡng chia rồi chọn cách cho các nhóm con có nhãn thuần nhất hơn (ví dụ dùng Gini hoặc Entropy để đo độ lẫn lộn). Lặp lại quá trình này để xây thành cây.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-32",
+          "type": "multiple_choice",
+          "question": "Trong huấn luyện Neural Network, Backpropagation thực hiện việc gì?",
+          "options": {
+            "A": "Tính gradient của loss theo từng trọng số bằng quy tắc chuỗi",
+            "B": "Tự động tìm số lớp và số neuron tối ưu cho mô hình",
+            "C": "Chia dữ liệu thành các batch nhỏ để giảm sử dụng bộ nhớ",
+            "D": "Đưa dữ liệu đầu vào đi qua các lớp để tạo ra dự đoán cuối cùng cho mẫu"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Sau khi tính loss ở forward pass, Backpropagation lan truyền ngược sai số bằng quy tắc chuỗi để có gradient cho mọi trọng số, rồi optimizer dùng gradient này để cập nhật trọng số.\n\nLưu ý: phương án B sai vì số lớp và số neuron là siêu tham số do người xây dựng chọn.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-33",
+          "type": "multiple_choice",
+          "question": "So sánh CNN và RNN, nhận định nào đúng về dạng dữ liệu mà mỗi kiến trúc phù hợp ban đầu?",
+          "options": {
+            "A": "CNN hợp với dữ liệu không gian như ảnh, RNN hợp với dữ liệu tuần tự như chuỗi văn bản",
+            "B": "RNN không có trọng số nên không cần huấn luyện, còn CNN thì cần",
+            "C": "CNN chỉ dùng cho văn bản, còn RNN chỉ dùng cho ảnh vì RNN có bộ nhớ không gian",
+            "D": "CNN và RNN giống nhau vì đều xử lý mọi loại dữ liệu theo cùng một cách"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** CNN dùng bộ lọc trượt trên vùng cục bộ để nắm bắt đặc trưng không gian, còn RNN duy trì trạng thái ẩn qua các bước nên hợp với chuỗi văn bản hay chuỗi thời gian.\n\nLưu ý: phương án B sai vì cả hai đều có trọng số và được huấn luyện bằng gradient.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-34",
+          "type": "multiple_choice",
+          "question": "Linear Regression dùng để dự đoán loại đầu ra nào, và hàm loss thường dùng là gì?",
+          "options": {
+            "A": "Giá trị liên tục; loss thường dùng là Accuracy",
+            "B": "Cụm dữ liệu chưa có nhãn; loss thường dùng là MSE",
+            "C": "Nhãn rời rạc theo lớp; loss thường dùng là Cross-entropy",
+            "D": "Giá trị liên tục; loss thường dùng là MSE"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Linear Regression học một đường (hoặc mặt phẳng) để dự đoán một số liên tục như chi phí điều trị. MSE là trung bình bình phương sai số giữa giá trị dự đoán và giá trị thật, càng nhỏ thì mô hình càng khớp dữ liệu.\n\nLưu ý: phương án A sai vì accuracy là thước đo của phân loại, không phải hàm loss dùng cho giá trị liên tục.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-35",
+          "type": "multiple_choice",
+          "question": "Semi-supervised Learning là gì?",
+          "options": {
+            "A": "Học từ ít dữ liệu có nhãn cùng nhiều dữ liệu chưa có nhãn",
+            "B": "Học chỉ từ dữ liệu chưa có nhãn nhằm tìm ra cấu trúc ẩn của dữ liệu",
+            "C": "Học từ phần thưởng và hình phạt khi tương tác với môi trường",
+            "D": "Học chỉ từ dữ liệu có nhãn đầy đủ cho từng mẫu"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Gán nhãn dữ liệu thường tốn kém, nên Semi-supervised Learning tận dụng cả ít dữ liệu có nhãn lẫn nhiều dữ liệu chưa nhãn. Ví dụ: chỉ có vài trăm ảnh X-quang đã gán nhãn nhưng có hàng chục nghìn ảnh chưa gán nhãn.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-36",
+          "type": "multiple_choice",
+          "question": "Random Forest tạo ra sự đa dạng giữa các cây quyết định bằng cách nào?",
+          "options": {
+            "A": "Mỗi cây dùng một thuật toán tối ưu khác nhau để cực tiểu hóa cùng một hàm Loss",
+            "B": "Mỗi cây được gán nhãn lớp khác nhau trước khi huấn luyện để chuyên môn hóa",
+            "C": "Mỗi cây học trên một mẫu bootstrap và mỗi lần chia nhánh chỉ xét một tập feature ngẫu nhiên",
+            "D": "Mỗi cây được huấn luyện lần lượt để sửa lỗi của cây đứng ngay trước nó"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Random Forest lấy mẫu bootstrap (có hoàn lại) cho từng cây và chỉ cho mỗi lần chia nhánh xét một tập feature ngẫu nhiên. Nhờ vậy các cây khác nhau, lỗi của chúng ít tương quan và khi tổng hợp thì giảm phương sai so với một Decision Tree đơn lẻ.\n\nLưu ý: phương án A sai vì các cây được dựng bằng cách chia nhánh theo tiêu chí như Gini, không phải bằng nhiều thuật toán tối ưu khác nhau.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-37",
+          "type": "multiple_choice",
+          "question": "Optimizer (bộ tối ưu) trong huấn luyện mạng neuron có chức năng gì?",
+          "options": {
+            "A": "Dùng Gradient để cập nhật weight nhằm giảm Loss",
+            "B": "Đo sai lệch giữa dự đoán và nhãn thật",
+            "C": "Tính Gradient của Loss theo từng weight bằng quy tắc chuỗi",
+            "D": "Chia dữ liệu thành tập train, validation và test"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Backpropagation tính Gradient, còn Optimizer (như SGD, Momentum, Adam) dùng Gradient đó để cập nhật weight. Hai bước này khác nhau nhưng luôn đi cùng nhau.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-38",
+          "type": "multiple_choice",
+          "question": "Mục đích chính của LSTM là gì?",
+          "options": {
+            "A": "Sinh dữ liệu mới bằng cách khử nhiễu dần từng bước",
+            "B": "Giúp RNN ghi nhớ thông tin trong chuỗi dài hơn",
+            "C": "Nén dữ liệu đầu vào thành biểu diễn nhỏ rồi tái tạo lại",
+            "D": "Trích xuất đặc trưng không gian từ ảnh bằng các bộ lọc trượt"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** LSTM là một loại RNN có các cổng điều khiển việc giữ, bỏ và thêm thông tin, nhờ đó nhớ được thông tin ở những bước xa hơn. Vì vậy LSTM phù hợp với dữ liệu chuỗi như văn bản.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-39",
+          "type": "multiple_choice",
+          "question": "So với LSTM, GRU khác biệt chính ở điểm nào?",
+          "options": {
+            "A": "Nhiều cổng và tham số hơn nên luôn chính xác hơn trên mọi bài toán",
+            "B": "Không có cổng nào nên thực chất giống hệt RNN thuần",
+            "C": "Bỏ hoàn toàn trạng thái ẩn nên không nhớ được bước trước",
+            "D": "Ít cổng và ít tham số hơn, nhưng hiệu năng thường tương đương"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** GRU là phiên bản gọn hơn của LSTM: dùng hai cổng (update, reset) thay vì ba và không có cell state riêng. Nhờ ít tham số, GRU huấn luyện nhanh hơn mà thường đạt chất lượng gần với LSTM.\n\nLưu ý: phương án A sai vì GRU có ít cổng hơn (hai cổng so với ba cổng), và không kiến trúc nào luôn thắng.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-40",
+          "type": "multiple_choice",
+          "question": "Autoencoder có cấu trúc và mục tiêu huấn luyện như thế nào?",
+          "options": {
+            "A": "Encoder gán nhãn cho đầu vào, Decoder kiểm tra nhãn đó đúng hay sai",
+            "B": "Một mạng tạo dữ liệu giả, một mạng khác phân biệt dữ liệu thật với giả",
+            "C": "Encoder nén đầu vào thành biểu diễn nhỏ, Decoder giải nén để tái tạo đầu vào",
+            "D": "Encoder dịch đầu vào sang văn bản, Decoder dịch văn bản thành nhãn"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Autoencoder gồm Encoder nén dữ liệu thành vector nhỏ (latent) và Decoder giải nén để dựng lại đầu vào. Loss là sai khác giữa đầu vào và bản tái tạo nên không cần nhãn, thường dùng để giảm chiều hoặc phát hiện bất thường.\n\nLưu ý: phương án A sai vì autoencoder không gán nhãn; mục tiêu của nó là tái tạo lại đầu vào.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-41",
+          "type": "multiple_choice",
+          "question": "Khoảng giá trị đầu ra của Tanh và Sigmoid lần lượt là gì?",
+          "options": {
+            "A": "Tanh trong $(-1,1)$, Sigmoid trong $(0,1)$",
+            "B": "Tanh cho đầu ra trong $(0,1)$, Sigmoid cho đầu ra trong $(-1,1)$",
+            "C": "Tanh cho đầu ra trong $[0,+\\infty)$, Sigmoid cho đầu ra trong $(0,1)$",
+            "D": "Cả Tanh và Sigmoid đều cho đầu ra trong $(0,1)$"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Sigmoid nén mọi số thực vào $(0,1)$, còn Tanh nén vào $(-1,1)$ và có tâm tại $0$. Vì Tanh cho cả giá trị âm lẫn dương nên đầu ra cân bằng quanh $0$ hơn.\n\nLưu ý: phương án B sai vì hai khoảng bị đảo ngược: Sigmoid nằm trong $(0,1)$, còn Tanh nằm trong $(-1,1)$.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-42",
+          "type": "multiple_choice",
+          "question": "Root Mean Squared Error (RMSE) là gì?",
+          "options": {
+            "A": "Bình phương của MAE, dùng cho bài toán phân loại nhị phân",
+            "B": "Tỉ lệ số dự đoán đúng trên tổng số mẫu",
+            "C": "Trung bình giá trị tuyệt đối của sai số dự đoán",
+            "D": "Căn bậc hai của MSE, cùng đơn vị với giá trị dự đoán"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** $\\text{RMSE}=\\sqrt{\\text{MSE}}$. Vì lấy căn bậc hai nên RMSE cùng đơn vị với dữ liệu gốc (ví dụ tỷ đồng) và dễ diễn giải hơn MSE. RMSE là Metric cho bài toán Regression.",
+          "points": 1
+        },
+        {
+          "id": "e3-m3-43",
+          "type": "multiple_choice",
+          "question": "LayerNorm khác BatchNorm ở điểm nào?",
+          "options": {
+            "A": "Thay thế hàm loss nên mô hình không cần học trọng số",
+            "B": "Chuẩn hóa trên các feature của từng mẫu, không phụ thuộc batch size",
+            "C": "Chuẩn hóa nhãn đầu ra thay vì giá trị kích hoạt trong mạng",
+            "D": "Chuẩn hóa mỗi feature qua cả batch, nên phụ thuộc batch size"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** BatchNorm lấy trung bình và phương sai của mỗi feature trên cả mini-batch, nên không ổn định khi batch quá nhỏ. LayerNorm tính các thống kê này trên toàn bộ feature của chính một mẫu, vì vậy chạy tốt với batch size bất kỳ và hay dùng trong Transformer.\n\nLưu ý: phương án A sai vì layerNorm chỉ là một lớp chuẩn hóa, không thay loss và mô hình vẫn học trọng số bình thường.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "title": "Logic, đạo đức và hành vi",
+      "questions": [
+        {
+          "id": "e3-m4-01",
+          "type": "multiple_choice",
+          "question": "Quy định: một khoản vay chỉ được duyệt nếu hồ sơ có CCCD hợp lệ VÀ điểm tín dụng đạt ngưỡng. Phát biểu nào đúng?",
+          "options": {
+            "A": "Có CCCD hợp lệ là điều kiện đủ để khoản vay được duyệt",
+            "B": "Điểm tín dụng đạt ngưỡng một mình là điều kiện đủ để được duyệt",
+            "C": "Không có CCCD hợp lệ vẫn có thể được duyệt nếu điểm tín dụng rất cao",
+            "D": "Có CCCD hợp lệ là điều kiện cần nhưng chưa đủ để khoản vay được duyệt"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Điều kiện cần: thiếu nó thì kết quả không thể xảy ra. Điều kiện đủ: có nó là chắc chắn xảy ra. CCCD hợp lệ là bắt buộc (cần) nhưng phải kèm điểm tín dụng đạt ngưỡng mới được duyệt, nên chưa đủ.\n\nLưu ý: phương án A sai vì vẫn cần thêm điều kiện điểm tín dụng đạt ngưỡng, nên chưa đủ.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-02",
+          "type": "multiple_choice",
+          "question": "Số tiền dư nợ qua các kỳ: $4,\\ 9,\\ 19,\\ 39,\\ ?$. Số tiếp theo là bao nhiêu?",
+          "options": {
+            "A": "$69$",
+            "B": "$59$",
+            "C": "$78$",
+            "D": "$79$"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Quy luật: số sau $=2\\times$ số trước $+1$ ($4\\to9\\to19\\to39$). Vậy $39\\times2+1=79$. Cách khác: chênh lệch $5,10,20,40$ nên $39+40=79$.\n\nLưu ý: phương án A sai vì chênh lệch giữa các số là $5,10,20$ (gấp đôi), không tăng đều $10$ mỗi lần.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-03",
+          "type": "multiple_choice",
+          "question": "Báo cáo nội bộ cho biết: 'Sau khi triển khai mô hình phát hiện gian lận, số vụ gian lận giảm $30\\%$, vậy mô hình rất hiệu quả.' Bước nào nên làm trước tiên để đánh giá kết luận này?",
+          "options": {
+            "A": "Chỉ đối chiếu với ý kiến của nhóm phát triển mô hình vì họ hiểu rõ hệ thống nhất",
+            "B": "Kiểm tra yếu tố khác thay đổi cùng lúc (mùa vụ, chính sách) và so với nhóm đối chứng",
+            "C": "Chấp nhận kết luận ngay vì con số giảm $30\\%$ là bằng chứng đủ rõ ràng và dễ hiểu",
+            "D": "Yêu cầu bổ sung thêm nhiều mô hình khác vào hệ thống để kết quả chắc chắn hơn"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Tương quan theo thời gian chưa chứng minh nguyên nhân. Cần loại trừ các yếu tố gây nhiễu (confounder) và dùng nhóm đối chứng hoặc so sánh trước/sau trong cùng điều kiện để kết luận.\n\nLưu ý: phương án A sai vì Ý kiến cá nhân, nhất là của người có lợi ích liên quan, không thay thế cho bằng chứng đối chứng.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-04",
+          "type": "multiple_choice",
+          "question": "Quy tắc duyệt vay tự động: **(thu nhập đạt yêu cầu VÀ KHÔNG có nợ xấu) HOẶC có người bảo lãnh**. Hồ sơ nào dưới đây KHÔNG được duyệt tự động?",
+          "options": {
+            "A": "Thu nhập không đạt, không có nợ xấu, có người bảo lãnh",
+            "B": "Thu nhập đạt, có nợ xấu, không có người bảo lãnh",
+            "C": "Thu nhập đạt, không có nợ xấu, không có người bảo lãnh",
+            "D": "Thu nhập không đạt, có nợ xấu, có người bảo lãnh"
+          },
+          "correct_answer": "B",
+          "explanation": "**Đáp án đúng: B.** Hồ sơ này có vế đầu sai (có nợ xấu nên NOT nợ xấu sai) và vế sau sai (không có người bảo lãnh), nên cả biểu thức HOẶC sai. Ba hồ sơ còn lại đều có ít nhất một vế đúng.\n\nLưu ý: phương án A sai vì có người bảo lãnh nên vế sau đúng; hồ sơ được duyệt.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-05",
+          "type": "multiple_choice",
+          "question": "Một ngân hàng dùng AI hỗ trợ xét duyệt hồ sơ vay. Hành động nào thể hiện nguyên tắc Transparency (minh bạch)?",
+          "options": {
+            "A": "Chỉ công bố độ chính xác của mô hình trong nội bộ ngân hàng cho các bộ phận liên quan",
+            "B": "Cho mọi nhân viên truy cập toàn bộ dữ liệu cá nhân của khách hàng để dễ kiểm tra",
+            "C": "Giữ kín việc dùng AI để khách hàng không lo ngại và không đặt câu hỏi về quy trình",
+            "D": "Thông báo cho khách hàng AI có tham gia quyết định và giải thích các yếu tố chính"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Transparency nghĩa là cởi mở về việc AI được dùng ở đâu, dựa trên dữ liệu nào và ảnh hưởng thế nào đến quyết định, đồng thời vẫn bảo vệ dữ liệu cá nhân.\n\nLưu ý: phương án A sai vì minh bạch cần hướng tới người chịu ảnh hưởng của quyết định, không chỉ nội bộ.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-06",
+          "type": "multiple_choice",
+          "question": "Một bệnh nhân nhắn cho chatbot phòng khám: 'Tôi đau thắt ngực lan ra tay trái và khó thở từ 20 phút nay'. Cách xử lý đúng đắn nhất là gì?",
+          "options": {
+            "A": "Đưa bệnh nhân vào hàng đợi chung và trả lời theo thứ tự tin nhắn đến",
+            "B": "Để chatbot đưa ra chẩn đoán và hướng dẫn thuốc phù hợp dựa trên các câu hỏi bổ sung",
+            "C": "Khuyên gọi cấp cứu và chuyển ngay cho nhân viên y tế trực",
+            "D": "Gửi bài viết tổng quan về các nguyên nhân đau ngực và đề nghị đặt lịch khám vào tuần sau"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Với tình huống rủi ro cao như triệu chứng khẩn cấp, cần human-in-the-loop: chatbot chỉ phát hiện và chuyển ngay cho người có chuyên môn.\n\nLưu ý: phương án A sai vì hàng đợi thông thường làm chậm xử lý trường hợp cần can thiệp ngay.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-07",
+          "type": "multiple_choice",
+          "question": "Mô hình phân loại yêu cầu bảo hiểm đạt độ chính xác 95% trên tập demo do nhóm tự chuẩn bị, nhưng chưa được kiểm tra trên dữ liệu thật. Khi báo cáo cho ban lãnh đạo, cách trình bày trung thực nhất là gì?",
+          "options": {
+            "A": "Chờ đến khi kết quả trên dữ liệu thật đạt 95% rồi mới báo cáo bất kỳ điều gì",
+            "B": "Báo cáo 95% là kết quả của hệ thống để lãnh đạo có thể ra quyết định nhanh hơn",
+            "C": "Chỉ trình bày các ví dụ chạy tốt nhất để làm nổi bật tiềm năng của mô hình",
+            "D": "Nêu rõ 95% chỉ trên tập demo, chưa kiểm chứng trên dữ liệu thật"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Trung thực nghĩa là nói đúng phạm vi và giới hạn của kết quả, đồng thời nêu việc cần làm tiếp để lãnh đạo quyết định dựa trên thông tin đúng.\n\nLưu ý: phương án A sai vì che giấu tiến độ khiến lãnh đạo không nắm được tình hình và không hỗ trợ kịp thời.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-08",
+          "type": "multiple_choice",
+          "question": "Đồng nghiệp chỉ ra rằng notebook của bạn có lỗi khi chia dữ liệu train và test. Phản ứng phù hợp nhất là gì?",
+          "options": {
+            "A": "Cảm ơn, kiểm tra lại, sửa lỗi, chạy lại kết quả và thông báo cho nhóm",
+            "B": "Sửa lặng lẽ và không nhắc rằng các kết quả cũ trước đó có thể đã bị sai",
+            "C": "Giữ nguyên vì kết quả hiện tại trông đã đủ tốt và nhóm đang cần tiến độ",
+            "D": "Tranh luận ngay rằng đồng nghiệp chưa hiểu rõ cách chia dữ liệu của bạn"
+          },
+          "correct_answer": "A",
+          "explanation": "**Đáp án đúng: A.** Tiếp nhận phản hồi tốt nghĩa là kiểm chứng, sửa lỗi và minh bạch với nhóm, đặc biệt khi lỗi có thể ảnh hưởng đến kết luận đã công bố.\n\nLưu ý: phương án B sai vì nhóm cần biết các kết quả đã chia sẻ trước đó có thể không đáng tin.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-09",
+          "type": "multiple_choice",
+          "question": "Lần đầu dùng pandas, bạn gặp lỗi `ValueError` mà chưa hiểu nguyên nhân. Cách học hiệu quả nhất là gì?",
+          "options": {
+            "A": "Sao chép mã từ bất kỳ nguồn nào cho đến khi hết lỗi mà không tìm hiểu",
+            "B": "Bỏ pandas và tự viết lại bằng vòng lặp thuần Python cho xong",
+            "C": "Chờ người khác giải thích mà không tự thử trước",
+            "D": "Đọc kỹ thông báo lỗi, tra tài liệu, tái hiện lỗi trên ví dụ nhỏ rồi mới hỏi nếu vẫn kẹt"
+          },
+          "correct_answer": "D",
+          "explanation": "**Đáp án đúng: D.** Thông báo lỗi chứa nhiều gợi ý. Đọc lỗi, tra tài liệu và thu nhỏ vấn đề trên ví dụ nhỏ là cách học chủ động; khi vẫn kẹt, hỏi kèm mô tả những gì đã thử.\n\nLưu ý: phương án A sai vì hết lỗi không có nghĩa là hiểu; lần sau bạn sẽ gặp lại vấn đề tương tự.",
+          "points": 1
+        },
+        {
+          "id": "e3-m4-10",
+          "type": "multiple_choice",
+          "question": "Responsible AI (AI có trách nhiệm) hướng tới điều gì?",
+          "options": {
+            "A": "Tối đa hóa Accuracy của mô hình bằng mọi cách, bất kể tác động tới người dùng",
+            "B": "Giao hoàn toàn quyết định cho AI để tránh sai sót của con người",
+            "C": "Phát triển và dùng AI công bằng, minh bạch, an toàn, có người chịu trách nhiệm",
+            "D": "Chỉ dùng AI cho các nhiệm vụ không liên quan đến con người"
+          },
+          "correct_answer": "C",
+          "explanation": "**Đáp án đúng: C.** Responsible AI cân nhắc công bằng (Fairness), minh bạch (Transparency), quyền riêng tư, an toàn và trách nhiệm giải trình. Giao toàn quyền cho AI mà không có giám sát là trái với tinh thần này.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
